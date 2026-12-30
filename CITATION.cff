@@ -10,7 +10,23 @@ authors:
   - given-names: "Peiwei"
     family-names: "Wu"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/auslander-conjecture-all-dimensions"
+preferred-citation:
+  type: generic
+  title: "The Auslander Conjecture in All Dimensions via Semisimple Projection Dimension Bounds"
+  authors:
+    - given-names: "Qian"
+      family-names: "Peng"
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: "Peiwei"
+      family-names: "Wu"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25774565"
+  url: "https://doi.org/10.5281/zenodo.25774565"
+  notes: "Preprint"

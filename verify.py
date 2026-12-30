@@ -218,7 +218,7 @@ def family_certificates():
     for parity in (0,1):
         nonnegative(3*(2*a+parity)+2+1-6*(a+parity),
                     "two-dimensional zero-space estimate")
-    # Polynomial multiplication coefficient dimensions, used in §13.2.
+    # Standalone polynomial multiplication coefficient dimensions (historical working label; independent of paper section numbering).
     identity(m*(k+1)-((m-1)+m*k+1), "length of polynomial output")
     identity((m*(k+s)) - (m*k+b) - (m*s-b), "projective incidence codimension")
     print("PASS  Rank-independent size bounds for the two odd families")
@@ -923,8 +923,8 @@ def product_flag_certificates():
 
 
 def connector_and_form_certificates():
-    # A translated residual input in §112 first contracts and then
-    # undergoes an affine transport. Divide by the output expansion.
+    # Standalone translated residual input test (historical working label; independent of paper section numbering):
+    # the input first contracts and then undergoes an affine transport. Divide by the output expansion.
     c,d,x,y,t,b,q = map(Polynomial, ("c","d","x","y","t","b","q"))
     identity(t*(c*(d*x+b)+y)+q-(t*c*d*x+t*(c*b+y)+q),
              "three successive affine maps in (433)")
@@ -990,8 +990,8 @@ if __name__ == "__main__":
     print("These exact checks do not certify the mathematical argument.")
 
 
-# Append-only continuation for Sections 117 onward.  Finite models below
-# check conventions independently of the rank-parametric calculations.
+# Standalone finite-model continuation (historical working numbering; independent of the 14-chapter paper numbering).
+# Finite models below check conventions independently of the rank-parametric calculations.
 def flag_transpose(rows):
     return [list(col) for col in zip(*rows)]
 
@@ -4979,16 +4979,28 @@ def full_allocation_certificates():
     identity(2*(n*(k-1)-f(k))-(k-1)*(2*(n-k)+(k-2)), "tensor reservation (941)")
     nonnegative(n*(k-1)-f(k), "tensor reservation over the full range")
     identity(2*f(n)-(n*n-1)-(n-1), "complex capacity is strictly less")
-    # All conjugation choices on representative lists. Indices 0,1 are
-    # real, (2,3) and (4,5) are the two absolute pairs.
+    # All conjugation choices on representative lists (deterministic boundary cases + seeded random trials).
+    # Indices 0,1 are real; (2,3) and (4,5) are the two absolute pairs.
     bar = [0, 1, 3, 2, 5, 4]
+    deterministic_cases = [
+        ([20, 3, 4, 3], [{0}]*10, True),
+        ([2, 2, 21, 2], [{2}]*10, True),
+        ([2, 2, 20, 2], [{0, 1}] + [{2}]*9, True),
+        ([19, 3, 4, 3], [{0}]*10, False),
+        ([20, 2, 3, 2], [{2, 3}] + [{0}]*9, False),
+        ([20, 2, 3, 2], [set()] + [{0}]*9, False),
+    ]
+    all_trials = list(deterministic_cases)
     for _ in range(300):
         sizes = [rng.randrange(2, 23) for j in range(4)]
+        inits = [{i for i in range(6) if rng.randrange(4) == 0} for _ in range(10)]
+        all_trials.append((sizes, inits, None))
+    tight_visited = 0
+    for sizes, inits, expect_tight in all_trials:
         N = [sizes[0], sizes[1], sizes[2], sizes[2], sizes[3], sizes[3]]
         c = [f(n) if j < 2 else Fraction(n*n-1, 2) for j, n in enumerate(N)]
         rows = []
-        for u in range(10):
-            S = {i for i in range(6) if rng.randrange(4) == 0}
+        for S in inits:
             R = {bar[i] for i in S}
             mx = max([N[i] for i in S]+[0])
             cand = [i for i in S if N[i] == mx and (S != R or bar[i] == i)]
@@ -5012,10 +5024,15 @@ def full_allocation_certificates():
               "conjugation symmetry")
         check(sum(B) <= d and all(B[i]>=c[i] for i in T), "full dimension budget (940)")
         check(all(len(S-T) <= 1 for S, a in rows), "separation")
-        if sum(c[i] if i in T else B[i] for i in range(6)) == d:
+        is_tight = (sum(c[i] if i in T else B[i] for i in range(6)) == d)
+        if expect_tight is not None:
+            check(is_tight == expect_tight, "deterministic tight/slack allocation boundary")
+        if is_tight:
+            tight_visited += 1
             check(all(a in S-T and (len(S) == 1 or
                      (len(S) == 2 and all(N[i] == 2 for i in S) and a < 2))
                      for S, a in rows), "tight allocation classification")
+    check(tight_visited >= 3, "tight allocation branch exercised")
     for n in range(2, 22):
         for others in ([], [2], [n], [2, 2], [2, n, n], [n]*8):
             slack = n*prod(others)-n-sum(f(k) for k in others)

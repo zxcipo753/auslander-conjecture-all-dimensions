@@ -28,7 +28,7 @@ the check messages identify tests independently of the paper's equation numbers.
 ## Citation
 
 Qian Peng and Peiwei Wu. *The Auslander Conjecture in All Dimensions via
-Semisimple Projection Dimension Bounds*. Preprint, version 1.0.0, December 30, 2026.
+Semisimple Projection Dimension Bounds*. Preprint, version 1.0.1, December 30, 2026.
 [Repository](https://github.com/zxcipo753/auslander-conjecture-all-dimensions)
 | [Citation metadata](CITATION.cff)
 
