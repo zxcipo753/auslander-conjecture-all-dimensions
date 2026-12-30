@@ -1,0 +1,20 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "The Auslander Conjecture in All Dimensions via Semisimple Projection Dimension Bounds",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Every affine crystallographic group on ℝⁿ is virtually solvable, and in fact virtually polycyclic, for every n ≥ 1. We establish a strict dimension bound for classifying spaces of discrete semisimple projections without assuming cocompactness. Consider a finitely generated Zariski dense subgroup of a connected real linear algebraic group acting properly discontinuously on a d-dimensional homogeneous space of the unipotent radical with Levi-invariant stabilizer. Suppose its projection to the product of the adjoint simple factors is discrete and faithful and at least one factor is noncompact. After passage to finite index, we select jointly faithful discrete projections to disjoint subproducts whose images admit classifying spaces of total dimension at most d − 1. In the crystallographic case, the nonzero top homology of the reduced compact quotient rules out such a noncompact factor."
+}
