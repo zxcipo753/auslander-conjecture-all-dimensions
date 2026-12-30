@@ -6513,7 +6513,7 @@ def check_supplements():
             assert normalizer_index % p != 0
         assert count == {2: 5, 3: 10, 5: 6}[p]
     assert {g for g in s5 if all(conjugate(g, x) == x for x in a5)} == {PERM_ID_5}
-    print("PASS  59 subgroups of A5, largest solvable order 12, all Sylow normalizers in S5")
+    print("PASS  59 subgroups of A5, largest solvable order 12, normalizers in S5 of all Sylow subgroups of A5")
 
 
 # Exact 2 by 2 matrix operations, in row-major order.
@@ -7009,6 +7009,79 @@ def check_sylow_indices():
     print("PASS  Sylow pullbacks and normality in the dimension-four symmetric group example")
 
 
+def check_real_block_bound():
+    """Full finite comparison in the real finite group proposition, (15.15)-(15.16)."""
+    primitive = {1: 1, 2: 60, 3: 360, 4: 25920, 5: 25920, 6: 6531840,
+                 7: 1451520, 8: 349000000, 9: 4199040, 12: 448345497600}
+    orthogonal = {2: 1, 3: 60, 4: 7200, 6: 51840}
+    best, other = [1], [0]
+    for m in range(1, 71):
+        value = 0
+        for d in range(1, m):
+            pd = primitive.get(d, factorial(d + 1))
+            ud = orthogonal.get(d, pd)
+            for k in range(1, m // d + 1):
+                block = factorial(k) * max(ud**k, pd**(k // 2))
+                value = max(value, best[m - d*k] * block)
+        other.append(value)
+        one_block = orthogonal.get(m, primitive.get(m, factorial(m + 1)))
+        best.append(max(value, one_block))
+
+    p8 = primitive[8]
+    ranges = [(22, 23, 23, 2*p8**2*primitive[7]),
+              (25, 30, 25, 6*p8**3),
+              (31, 40, 32, 24*p8**4),
+              (41, 70, 41, factorial(41))]
+    for lo, hi, peak, numerator in ranges:
+        assert other[peak] == numerator
+        for m in range(lo, hi + 1):
+            assert best[m] == factorial(m + 1)
+            assert 3*other[m] < 2*factorial(m + 1)
+            if m != peak:
+                assert other[m]*factorial(peak + 1) < numerator*factorial(m + 1)
+    weyl_quotient = 696729600 // 2
+    assert factorial(25) < 6*weyl_quotient**3 <= best[24]
+    remaining = 0
+    for d in range(1, 25):
+        pd = primitive.get(d, factorial(d + 1))
+        ud = orthogonal.get(d, pd)
+        for k in range(1, 24 // d + 1):
+            if (d, k) != (8, 3):
+                cost = factorial(k) * max(ud**k, pd**(k // 2))
+                remaining = max(remaining, best[24 - d*k] * cost)
+    assert remaining == factorial(6)*7200**6 < 6*weyl_quotient**3
+    cap = prod(p**((exponent(24, p) - valuation(6, p)) // 3) for p in primes_through(25))
+    assert cap == 4*weyl_quotient and 3*p8 < cap and p8**3 < 2*weyl_quotient**3
+    print("PASS  Real block comparison through degree 70, four maxima and sharp degree 24")
+
+
+def check_solvable_permutation_orders():
+    """Test (15.18)-(15.19) and the finite comparisons, not the eventual linear group bound."""
+    s = [1]
+    for b in range(1, 129):
+        if b <= 4:
+            value = factorial(b)
+        else:
+            value = max(s[i]*s[b-i] for i in range(1, b))
+            for d in range(2, b):
+                if b % d == 0:
+                    value = max(value, s[d]**(b // d)*s[b // d])
+        s.append(value)
+        assert factorial(b) % value == 0
+        assert value <= b*s[b-1]
+        assert value**3 <= 24**(b-1)
+        assert 24**(2*b) <= 8**6 * b**9 * value**6
+    assert [s[b] for b in (5, 7, 8, 9, 11, 13)] == [24, 144, 1152, 1296, 6912, 82944]
+    assert 19**4 < 2**17 and max(2**4*17**21, 19**21) < 24**20 and s[16] == 24**5
+    for b, bound in [(5, 12), (7, 42), (8, 448), (9, 432), (11, 110), (13, 156)]:
+        assert 2*bound <= s[b]
+    assert all(s[b] < b*(b-1)*s[b-2] for b in range(5, 129))
+    assert s[8] == 8*s[7] and s[9] < 9*s[8]
+    for b in (1, 4, 16, 64):
+        assert s[b]**3 == 24**(b-1)
+    print("PASS  Solvable permutation orders and integer bounds through degree 128")
+
+
 def quantitative_index_checks():
     if not __debug__:
         raise RuntimeError("Run without Python optimization to keep the checks enabled.")
@@ -7027,6 +7100,8 @@ def quantitative_index_checks():
     check_lower_examples()
     check_index_spectrum()
     check_sylow_indices()
+    check_real_block_bound()
+    check_solvable_permutation_orders()
 
 
 if __name__ == "__main__":

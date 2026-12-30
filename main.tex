@@ -44,20 +44,24 @@
 \maketitle
 
 \begin{abstract}
-Every affine crystallographic group on \(\mathbb{R}^n\) is virtually solvable, and in fact virtually
-polycyclic, for every \(n\ge 1\). We deduce this from a strict dimension bound for classifying
-spaces of discrete semisimple projections. The bound requires no cocompactness. Let a finitely
-generated Zariski dense subgroup of a connected real linear algebraic group act properly
-discontinuously on a \(d\)-dimensional homogeneous space of the unipotent radical with
-Levi-invariant stabilizer. Suppose its projection to the product of the adjoint simple factors is
-discrete and faithful and at least one factor is noncompact. After passage to finite index, we
-select jointly faithful discrete projections to disjoint subproducts. Their images admit classifying
-spaces whose dimensions sum to at most \(d-1\). In the crystallographic case, the nonzero top
-homology of the reduced compact quotient rules out such a noncompact factor.
+For every \(n\ge1\), every affine crystallographic group on \(\mathbb R^n\)
+is virtually polycyclic and hence virtually solvable. We prove a dimension
+bound without cocompactness. Let \(G=U\rtimes L\) be a connected real linear
+algebraic group with unipotent radical \(U\) and Levi subgroup \(L\).
+Let \(B\le U\) be algebraic and normalized by \(L\). Suppose a finitely
+generated Zariski dense subgroup acts properly discontinuously on \(U/B\)
+and projects discretely and faithfully to the product of the adjoint simple
+factors of \(L\), at least one noncompact. After passage to finite index, there
+exist disjoint nonempty subproducts giving jointly faithful projections
+whose discrete images admit classifying spaces of total dimension at most
+\(\dim(U/B)-1\).
 
-For faithful actions the solvable radical has index dividing Minkowski's
-integer \(M(n)\), with sharp upper bound \((n+1)!\) for \(n\ge71\).
-In positive dimension the universal exact indices for torsion-free or
+For faithful crystallographic actions the index of the solvable radical
+divides Minkowski's integer \(M(n)\). Its maximum is \((n+1)!\) for
+\(n=22,23\) and \(n\ge25\), and \(6\cdot348364800^3>25!\) for \(n=24\).
+Without normality, the largest possible least polycyclic index equals the
+least solvable index in \(\mathfrak S_{n+1}\) for all sufficiently large
+\(n\). In positive dimension the universal indices for torsion-free or
 poly-\(\mathbb Z\) subgroups are precisely the positive multiples of \(M(n)\).
 \end{abstract}
 
@@ -98,6 +102,10 @@ also that at least one of these factors is noncompact. Put \(d=\dim_{\mathbb R} 
 Then \(d>0\). Up to finite index there are disjoint nonempty subproducts of the adjoint factors such
 that their individual projected images are discrete, the joint projection is injective and the sum
 of the dimensions of classifying CW models for the individual images is at most \(d-1\).
+
+More precisely, the same sum is at most \(\dim_{\mathbb R}(B'/B)-1\)
+for every \(L\)-normalized algebraic subgroup \(B\le B'\le U\) such
+that \([L,L]\) acts trivially on \(U/B'\).
 \end{dimthm}
 
 We require no normality of \(B\) in \(U\) or choice of an affine complement.
@@ -109,7 +117,11 @@ dependence on earlier layers.
 For a faithful crystallographic group \(\Pi\), Theorem~\ref{thm:indices}
 bounds the index of its characteristic solvable radical \(R\) in two ways.
 It divides Minkowski's integer \(M(n)\) and is at most \((n+1)!\) for
-\(n\ge71\), with equality possible. For any chosen prime \(p\) we obtain
+\(n=22,23\) and \(n\ge25\), with equality precisely when
+\(\Pi/R\cong\mathfrak S_{n+1}\). The threshold \(25\) is best possible.
+Three copies of the \(E_8\) lattice with their Weyl groups and all
+permutations of the copies give the obstruction in dimension \(24\).
+For any chosen prime \(p\) we obtain
 a polycyclic subgroup of index dividing the prime-to-\(p\) part of \(M(n)\).
 There is also a normal subgroup with infinite cyclic series factors and
 index dividing \(\lvert\mathrm{GL}_n(\mathbb F_3)\rvert\). Without normality,
@@ -117,6 +129,20 @@ index dividing \(\lvert\mathrm{GL}_n(\mathbb F_3)\rvert\). Without normality,
 \(n\ge1\) has a torsion-free subgroup. Chapter~\ref{ch:15} obtains these
 bounds directly from virtual polycyclicity, independently of the indices
 used to prove the main theorem.
+
+The same finite group controls the normal and unrestricted minima.
+We lift a quotient of the integral action on the successive abelian
+factors to a finite \emph{real} linear group. The invariant symmetric
+form links the totally isotropic blocks. For the kernel of the block
+permutation, a projective action on one block determines the action
+on each adjacent block up to scalars.
+For the unrestricted minimum, Green's theorem on large primitive groups
+allows us to compare with a symmetric group even after passing to
+solvable subgroups. The permutation action on the sum-zero hyperplane
+is extremal for all sufficiently large \(n\) (Theorem~\ref{thm:unrestricted}).
+The extremal quotients by the radical are symmetric or alternating.
+Their degree is \(n+1\), with degree \(n\) also possible precisely when
+the two permutation indices agree (Corollary~\ref{cor:extremal}).
 
 \subsection*{Historical context}
 
@@ -131,6 +157,14 @@ the preprints~\cite{AMS12,AMS20}. Theorem~1.2 of Abels, Margulis, Slutsky and
 Soifer~\cite{AMSS26} proves the conjecture for \(n<7\). The obstruction
 of~\cite{AMS26} to proper discontinuity concerns semisimple part
 \(\mathrm{SO}(n+1,n)\) in dimension \(2n+2\) for even \(n\).
+
+In particular the main theorem implies Conjecture~10.1 of~\cite{AMSS26}
+on invariant quadratic forms and answers their Question~10.2 negatively.
+Indeed the Zariski closure of the linear holonomy has solvable identity
+component, by taking the closure of a solvable subgroup of finite index
+and using the derived word identities. Hence in dimension \(2n+1\)
+the linear holonomy cannot be Zariski dense in \(\mathrm{SO}(n+1,n)\),
+even for odd \(n\ge1\).
 
 Our earlier preprints treat unrestricted holonomy through dimension eight~\cite{PW26a}
 and reductive linear holonomy in all dimensions~\cite{PW26b}, building on work on split
@@ -182,6 +216,12 @@ a nonidentity element satisfying it after torsion reduction. The equations
 \eqref{eq:1.4} determine its fixed point uniquely, one layer at a time. Properness
 makes the stabilizer finite, a contradiction. This is the source of strictness.
 
+The same argument works on a fiber over a quotient on which the action
+factors through a solvable group. For instance, when \(B=1\) and \(U\)
+is a vector group, take \(B'\) to be the span of \(su-u\) for
+\(s\in[L,L]\), \(u\in U\). Only the dimension of this span enters the
+strict bound, even if the center of \(L\) acts on the remaining directions.
+
 \subsection*{How a projection is found}
 
 A small count on a discrete block bounds the Morse index of an exhaustion on a
@@ -213,7 +253,8 @@ denotes the original reduced group and \(\Gamma\) the group on a smaller orbit w
 both occur. The sets \(\mathcal T,\mathcal P\) are fixed on the original tangent.
 At one stage \(P\) uses partial planes, \(S\) full flags and \(T\) an ordinarily dense
 projection (\S\S\ref{sec:12.1}, \ref{sec:13.4}). Ordinary refers to the Lie group
-topology. The classical inputs are collected in Chapter~\ref{ch:14}.
+topology. Chapter~\ref{ch:14} collects the background for the dimension
+argument. Chapter~\ref{ch:15} gives its additional inputs where used.
 
 \section{Reduction to a polynomial action with a discrete semisimple projection}\label{ch:1}
 
@@ -373,9 +414,13 @@ First \(\Gamma/D\) acts properly and cocompactly on \(D\backslash(U/B)\).
 Indeed lift a compact set into a compact covering set by local sections and
 absorb a \(D\)-correction into each returning element.
 
-Next project to the orbit space \(X=U/(U_H B)\), with \(U_H B\) algebraic by
-normality of \(U_H\). This smooth submersion has compact connected fibers,
-so is proper. Transport a fiber horizontally along short radial segments in
+Next use the induced submersion
+\[
+ D\backslash(U/B)\longrightarrow X=U/(U_H B),\qquad Dx\longmapsto U_Hx .
+\]
+Here \(U_H B\) is algebraic by normality of \(U_H\). Each fiber
+\(D\backslash(U_Hx)\) is connected and is compact by the lemma.
+It follows that the submersion is proper. Transport a fiber horizontally along short radial segments in
 a closed base ball, using any smooth horizontal complement. Compactness gives
 uniform existence, and each transported image is open by flow inversion and
 closed by compactness. Connectedness makes it the whole fiber. This gives
@@ -1829,7 +1874,8 @@ the classifying dimension is at most
 \]
 \end{lemma}
 \begin{proof}
-For \(P=\mathrm{SL}_m(\mathbb R)\) use \(Y_\alpha\) from the symmetric \(H\)'s of \eqref{eq:5.5},
+For \(m=1\) the group is trivial and a point suffices. For \(m\ge2\)
+and \(P=\mathrm{SL}_m(\mathbb R)\) use \(Y_\alpha\) from the symmetric \(H\)'s of \eqref{eq:5.5},
 subtracting each scalar part and including the square root of each probability. This does not change
 either form in \eqref{eq:5.5}, since \(V\) is traceless. In \eqref{eq:5.6} all \(u_j=e_j z\),
 \(z\in\mathcal C_m\), are now in the kernel by symmetry and zero trace, giving one full Clifford
@@ -4117,12 +4163,12 @@ identity on the linear diagonal. Suppose \(C,d_\epsilon\) act linearly, preservi
 inducing the given automorphisms, and commute with each other. Suppose \(D_1\) is real
 diagonalizable on \(Y,\operatorname{Lie}N\). Write \(Z=Y^C\), with \(Z_{<0},Z_0,Z_{\ge0}\) referring
 to \(D_1\)-weights. If a linear map \(\theta\) fixes \(Z_{\ge0}\) pointwise, then for \(g=A
-d_\epsilon^l\) as in \eqref{eq:11.2} with \(\epsilon>0\), all
+d_\epsilon^l\) as in \eqref{eq:11.2} and each fixed \(\epsilon>0\), the maps
 \[
-  g^n\theta g^{-n}
+  g^n\theta g^{-n},\qquad n=0,1,2,\ldots,
   \tag{11.5}\label{eq:11.5}
 \]
-have fixed points in one bounded subset of \(Y\).
+have fixed points in one bounded subset of \(Y\), which may depend on \(\epsilon\).
 \end{lemma}
 \begin{proof}
 Indeed \(N^C=\exp((\operatorname{Lie}N)^C)\) preserves \(Z\) and is normalized by \(d_\epsilon\).
@@ -4263,9 +4309,9 @@ in the cylinder of \(\mathbf F\).
   \tag{11.11}\label{eq:11.11}
 \]
 In particular if this transformation carries some bounded labels to bounded labels at a sequence of
-positive times, the corresponding \textbf{points} on both sides are bounded. Indeed the first point
-lies also in the cylinder of \(W_{1,j}h f_{2,j}\) and the second in that of
-\(W_{2,j}h^{-1}f_{1,j}\). These lifts belong to the forward box by the required entrance and
+positive times, the corresponding \textbf{points} on both sides are bounded. Indeed \(W_{1,j}x_1\)
+lies also in the cylinder of \(W_{1,j}h f_{2,j}\), and \(W_{2,j}x_2\)
+in that of \(W_{2,j}h^{-1}f_{1,j}\). These lifts belong to the forward box by the required entrance and
 contractions. Apply Lemma~\ref{lem:intersection}. The elements
 \(W_{1,j}hW_{2,j}^{-1}\) escape every compact subset of the ordinary group. Their action sends two
 distinct ordinary bases lifted in the reverse box to bases approaching one another, by the inverse
@@ -4337,9 +4383,12 @@ letters belong to \(J_1\).
 Use Proposition~\ref{prop:lists} on this target set. If \(z_a\) projects
 \(n_a\), then \(c_a\) projects to \(\rho(\bar r_a^{-1})z_a\). Choose the
 accuracy before fixing the letters, using the uniform perturbation bound
-at the end of \S\ref{sec:10.5}. The single change commutes with these
-matrices and with \(C\). Undoing it leaves a common ball of positive
-radius about the same \(C\)-fixed center in a \(C\)-invariant metric.
+at the end of \S\ref{sec:10.5}. The single change \(D=B'_R B_{j_0}\)
+chosen there with \(j_0\) fixed commutes with these matrices and with \(C\). If \(v_*\) is the
+common center in the normalized coordinates, the inverse image of the
+ball of radius \(r_*/4\) contains the ball about \(D^{-1}v_*\) of radius
+\(r_*/(4\|D\|)\) in the original metric. Its center is still fixed by
+\(C\). Only positivity of this radius for the fixed lists is needed.
 The zero-dimensional case is automatic. Single increments now stay in
 fixed compact sets by finiteness and chart compactness. The two lists
 allow independent choices at every step.
@@ -4467,8 +4516,15 @@ Take a junction \(h\) in \eqref{eq:11.7} and use \eqref{eq:11.9}. Project the we
   \tag{12.1}\label{eq:12.1}
 \]
 We can complexify, since the split actions have real eigenvalues and fixed-subspace tests commute
-with complexification. By separation the contributions from regular factors are supported on single
-summands in \eqref{eq:12.1}. A module trivial on \(P\times S\) has identity junction action. In a
+with complexification. For each weight in the convex relation choose a moved \(C_0\)-fixed
+vector of that weight. Decompose the complexified tangent into
+irreducibles of the covering reductive product. Project the vector
+to a summand on which its difference from its junction image is
+nonzero. These projections preserve the neutral space and commute
+with \(C_0\), the split actions and \(\theta_h\), so the projected vector still qualifies,
+even if the weight occurs with multiplicity. By separation the
+contributions from regular factors are supported on single summands
+in \eqref{eq:12.1}. A module trivial on \(P\times S\) has identity junction action. In a
 plane factor the only possible movement on \(Y^{C_0}\) comes from a \textbf{real} factor with
 nonzero multiplicity, for which every connector sign at this factor is positive and the junction
 sign negative. In fact if any connector sign is negative there, some element of \(C_0\) acts by
@@ -4981,7 +5037,9 @@ Consequently
 where \(L_K\) consists of the corresponding connected simple factors of the original Levi up to
 finite central maps. Indeed each indicated original simple Lie summand maps in the quotient by
 \(\operatorname{Lie} G_K\) into the image of \(\mathfrak u\), so maps to zero by simplicity. Thus
-these original simple subgroups lie in \(G_K\), giving the decomposition. Call these factors active.
+these original simple subgroups lie in \(G_K\), giving the decomposition.
+Call these factors active. Each other adjoint projection of \(G_K\)
+has zero differential and hence is trivial by algebraic connectedness.
 The action of \(\Gamma\) on
 \[
   X_K=U_K/(U_K\cap B),\qquad
@@ -5074,6 +5132,35 @@ of \(\Delta\) satisfying it. Since \(d>0\) the element is nonidentity. Each equa
 has a unique solution once the previous layers are fixed. Thus \(g\) fixes a point
 of \(U/B\). Properness and torsion freeness forbid this. By integrality
 \(D_{\mathrm{selected}}\le d-1\).
+
+For the sharper assertion fix \(B'\) as in the statement and put
+\(W=\mathfrak b'/\mathfrak b\subset V\). The quotient \(V/W\) is
+trivial under \([L,L]\). By complete reducibility we can therefore
+delete its constituents from the count in \S\ref{sec:1.5} without
+changing a single reservation. With the very same selected projections
+the rightmost bound in \eqref{eq:13.5} becomes \(\dim W\).
+In case of equality, the preceding analysis now gives a product of
+split tori in \([L,L]\) with no zero weight on \(W\).
+
+The action on \(U/B'\) has solvable image. Indeed the translation
+image is normal and nilpotent, and the quotient by it is an image
+of \(L/[L,L]\). Hence a sufficiently deep derived subgroup of
+\(\Delta\) fixes every point of \(U/B'\). Its Levi projection is
+Zariski dense in \([L,L]\), since taking commutators of dense
+subgroups gives a closure containing all commutators of the closure,
+and the connected semisimple derived group is perfect. Thus we can
+choose a nonidentity element of this subgroup with \(I-l(g)\)
+invertible on \(W\), where \(l(g)\) acts by the tangent representation.
+The nonidentity condition can be imposed even if \(W=0\), since
+\([L,L]\) has a noncompact factor.
+
+Such a \(g\) preserves the fiber \(B'/B\) over the identity coset,
+so its translation part belongs to \(B'\). Use \eqref{eq:1.4} on
+this fiber with the lower central series of \(B'\) itself. Its
+layers sum to \(W\) as an \(L\)-module. Each fixed point equation
+can again be solved successively, a contradiction. This argument
+requires neither normality of \(B\) in \(B'\) nor finite generation
+of the derived subgroup.
 \end{proof}
 
 \begin{remark}[Odd orthogonal groups]
@@ -5093,8 +5180,10 @@ number of other factors.
 Return to the affine reduction. If a noncompact factor remains, apply the dimension
 theorem. Tensor the cellular free resolutions from the selected classifying models
 over \(\mathbb F_2\). The field K\"unneth formula gives a free resolution for the
-product of length at most \(d-1\). Restriction to the embedded finite-index subgroup
-is free by coset representatives. Its degree-\(d\) homology therefore vanishes,
+product of length at most \(d-1\). Restrict it along the joint embedding of the
+finite-index subgroup of \(\Delta\). The modules remain free by coset
+representatives, regardless of the index in the product. The subgroup's
+degree-\(d\) homology therefore vanishes,
 contradicting the mod-two top class of its closed aspherical quotient.
 Thus the discrete semisimple projection is finite by compactness. This also holds
 directly for \(d=0\) by properness.
@@ -5222,11 +5311,13 @@ For every \(n\ge0\) the following assertions hold.
 characteristic and polycyclic. We have
 \[
  [\Pi:R]\mid M(n),\qquad
- [\Pi:R]\le(n+1)!\quad\text{if }n\ge71.
+ [\Pi:R]\le(n+1)!\quad\text{if }n=22,23\text{ or }n\ge25.
  \tag{15.3}\label{eq:15.3}
 \]
-For each \(n\ge71\) the latter bound is optimal for normal polycyclic
-subgroups.
+In all the stated degrees the factorial bound is optimal for the least
+index of a normal polycyclic subgroup. Equality holds exactly when
+\(\Pi/R\cong\mathfrak S_{n+1}\). In degree \(24\) the sharp bound is
+\(6\cdot348364800^3>25!\).
 \item For every specified prime \(p\) there is a polycyclic subgroup
 \(\Sigma\) containing \(R\) with \([\Pi:\Sigma]\mid M(n)_{p'}\).
 In particular one can obtain odd index dividing \(M(n)_{2'}\).
@@ -5251,7 +5342,9 @@ of a polycyclic subgroup, with no normality requirement. We shall also prove
  \frac{(n+1)!}{24^{n/3}}\le f(n)\le M(n)_{2'}\le 64^n n!,
  \tag{15.5}\label{eq:15.5}
 \]
-as well as \(f(n)\le(n+1)!\) for \(n\ge71\).
+as well as \(f(n)\le(n+1)!\) in the range of \eqref{eq:15.3}.
+Theorem~\ref{thm:unrestricted} determines \(f(n)\) for all sufficiently
+large \(n\).
 
 \subsection{The group and its dimension}\label{sec:15.1}
 
@@ -5636,7 +5729,8 @@ nonzero scalars on the spaces \(V_\chi\). Then
 \[
  Q=TK/T\cong K/C
 \]
-is finite. We will find a finite subgroup of \(TK\) mapping onto \(Q\).
+is finite. We will find a finite subgroup of \(TK\) defined by real matrices
+and mapping onto \(Q\). The real structure will matter in degrees below \(71\).
 
 Put \(a=|Q|\) and take representatives \(u_x\) of \(x\in Q\), with
 \(u_1=1\). Conjugation by \(u_x\) induces an action of \(Q\) on \(T\)
@@ -5649,44 +5743,182 @@ Multiplying over \(z\) yields
 \[
  c(x,y)^a=b(x)\,{}^{x}b(y)\,b(xy)^{-1}.
 \]
-Choose \(r_x\in T\) coordinatewise with \(r_x^a=b(x)^{-1}\) and
-\(r_1=1\). For \(w_x=r_xu_x\), the new factors
-\(r_x\,{}^{x}r_y\,c(x,y)r_{xy}^{-1}\) have \(a\)-th power one.
-Thus, with \(T[a]=\{t\in T:t^a=1\}\),
+Take \(u_x\in K\), so \(c(x,y)\) and \(b(x)\) are real matrices.
+Complex conjugation permutes the character spaces. Choose \(r_x\in T\)
+with \(r_1=1\) as follows. On paired spaces take conjugate \(a\)-th
+roots of the scalars of \(b(x)^{-1}\). On a self-conjugate space take
+the positive \(a\)-th root of the absolute value of that scalar.
+Thus \(r_x\) is real and \((r_x^a b(x))^2=1\).
+For \(w_x=r_xu_x\) the new factors
+\(r_x\,{}^{x}r_y\,c(x,y)r_{xy}^{-1}\) have \(2a\)-th power one.
+The group \(T_{\mathbb R}[2a]\) of real matrices in \(T\) killed by
+\(2a\) is finite and invariant under \(Q\). Hence
 \[
- F=\bigcup_{x\in Q}T[a]w_x
+ F=\bigcup_{x\in Q}T_{\mathbb R}[2a]w_x
+       \ \le\ \mathrm{GL}_n(\mathbb R)
 \]
-is finite, contains the identity and is closed under multiplication
-because the action preserves \(T[a]\). Hence \(F\) is a finite subgroup
-of \(\mathrm{GL}_n(\mathbb C)\) surjecting onto \(Q\). The argument
-requires neither a splitting nor a lift to \(K\).
+is a finite group, by closure under multiplication. It surjects onto
+\(Q\). Over \(\mathbb C\) one could simply use \(a\)-th roots and
+\(T[a]\). That lift need not be rational. For the cyclic shift on
+the sum-zero plane in \(\mathbb Q^3\) one has \(A=C=1\), \(a=3\),
+and the complex lift contains a scalar with nonrational trace.
 
-For any abelian normal subgroup \(B\) of \(F\), its image \(\bar B\)
-in \(Q\) is abelian normal. Its preimage in \(K\) is an extension of
-\(\bar B\) by \(C\), hence solvable. The further preimage in \(\Pi\)
-is solvable by Lemma~\ref{lem:centraltransfer} and normal, hence contained
-in \(R\). Since \(F/B\) maps onto \(Q/\bar B\), we obtain
+Write \(\operatorname{Rad}(H)\) for the solvable radical of a finite
+group \(H\). The surjection \(F\to Q\to\Pi/R\) has solvable
+kernel, since the first kernel is abelian and the second is
+\(R/\rho^{-1}(C)\). Conversely the image of any solvable normal subgroup
+is trivial by maximality of \(R\). Thus
 \[
- [\Pi:R]\le[Q:\bar B]\le[F:B].
+ F/\operatorname{Rad}(F)\cong\Pi/R,\qquad
+ [\Pi:R]=[F:\operatorname{Rad}(F)].
  \tag{15.14}\label{eq:15.14}
 \]
-For \(n\ge71\), Collins's theorem~\cite{Collins} gives an abelian normal
-\(B\) of index at most \((n+1)!\) in every finite subgroup of
-\(\mathrm{GL}_n(\mathbb C)\). This proves the second bound in
-\eqref{eq:15.3}. The classification of finite simple groups enters through
-this published refinement of Jordan's theorem~\cite{Jordan}. For the earlier
-post-classification estimate see Weisfeiler~\cite{Weisfeiler}.
+In particular for an abelian normal subgroup \(B\) of \(F\) with image
+\(\bar B\) in \(Q\), we have \([\Pi:R]\mid[Q:\bar B]\mid[F:B]\).
+For \(n\ge71\), Collins's theorem~\cite[Theorem~A]{Collins} already
+gives the bound \((n+1)!\) using an abelian normal subgroup. In case
+of equality \(F/Z(F)\cong\mathfrak S_{n+1}\), whence
+\(\Pi/R\cong\mathfrak S_{n+1}\) by order. This refinement of Jordan's
+theorem~\cite{Jordan} uses the classification of finite simple groups.
+See also Weisfeiler~\cite{Weisfeiler}. We next use the real structure
+to reach the optimal threshold. This is a different question from the
+order problem for rational matrix groups~\cite{Feit,Friedland}.
 
-The degree threshold \(71\) here is the one in Collins's theorem.
-The order problem for finite rational matrix groups~\cite{Feit,Friedland}
-is distinct. In fact the lift \(F\) need not even be conjugate into
-\(\mathrm{GL}_n(\mathbb Q)\). Take \(K\) generated by the cyclic shift on
-the plane of coordinate sum zero in \(\mathbb Q^3\), as in the next
-subsection. Its Zariski identity component is trivial and no nonidentity
-shift is scalar on this plane. Thus the construction gives \(A=C=1\),
-\(a=3\), and \(F\) contains a primitive cube root of unity times the
-identity, with nonrational trace. The divisibility proof in
-\S\S\ref{sec:15.3}--\ref{sec:15.4} works directly with \(K\).
+\subsubsection*{Orthogonal and totally isotropic blocks}
+
+\begin{proposition}[Real finite groups]\label{prop:realfinite}
+For a finite \(H\le\mathrm{GL}_n(\mathbb R)\), if \(n=22,23\) or
+\(n\ge25\), then
+\[
+ [H:\operatorname{Rad}(H)]\le(n+1)!.
+\]
+Equality implies \(H/\operatorname{Rad}(H)\cong\mathfrak S_{n+1}\).
+\end{proposition}
+\begin{proof}
+It remains to handle the stated dimensions below \(71\).
+Let \(P_d\) bound the order modulo scalars of a finite primitive
+complex linear group of degree \(d\). Here primitive means irreducible
+with no nontrivial permuted direct sum decomposition. By Schur's lemma
+the scalars in such a group are its center. Use Collins's primitive
+theorem~\cite[Theorem~A]{CollinsPrimitive}, with the entry for degree
+eight rounded up. Take \(P_1=1\), \(P_d=(d+1)!\) off the following
+list for \(d>1\):
+\[
+\begin{array}{c|rrrrr}
+d&2&3&4&5&6\\ \hline
+P_d&60&360&25920&25920&6531840\\[2pt]
+d&7&8&9&12\\ \hline
+P_d&1451520&349000000&4199040&448345497600
+\end{array}
+\]
+In degrees \(d>12\) equality in the primitive theorem forces the
+quotient by the center to be \(\mathfrak S_{d+1}\).
+
+If a primitive group preserves a nondegenerate symmetric bilinear form,
+we can bound its index over the solvable radical by \(U_d=P_d\) with
+the following improvements:
+\[
+ U_2=1,\qquad U_3=60,\qquad U_4=7200,\qquad U_6=51840.
+\]
+Indeed \(\mathrm O_2(\mathbb C)\) is solvable. The covers of
+\(\mathrm{SO}_3,\mathrm{SO}_4,\mathrm{SO}_6\) over \(\mathbb C\) are
+given respectively by \(\mathrm{SL}_2\) on its adjoint module,
+\(\mathrm{SL}_2\times\mathrm{SL}_2\) on the tensor product of the
+standard modules, and \(\mathrm{SL}_4\) on the second exterior power.
+The trace form, the product of the alternating forms and the wedge
+pairing give the forms. In each case the differential is injective
+on the simple ideals, hence an isomorphism by dimension, giving a
+surjection with finite kernel.
+
+Finite subgroups of \(\mathrm{GL}_2(\mathbb C)\) and
+\(\mathrm{GL}_4(\mathbb C)\) have radical indices at most \(60\)
+and \(25920\), respectively. To see this, take irreducible summands
+and in each a permuted decomposition into blocks of least dimension
+\(e\). The stabilizer acts primitively on a block. Indeed the blocks
+are transitive, and a proper invariant subspace or a finer system
+transports to all blocks. On \(l\) such blocks the cost is at most
+\(l!P_e^l\), by taking the kernel of the permutation and then the
+kernel of the projective actions. The latter is normal and abelian.
+Multiply over summands. In degree four the imprimitive possibilities
+give \(4!\) and \(2\cdot60^2\), and the reducible ones cost at most
+\(\max(360,60^2)\). Now lift the finite determinant-one subgroups
+through the covers. Indices over the radical cannot increase on taking
+quotients, and on subgroups of direct products one can intersect with
+the product of the radicals. The determinant-one subgroup is normal
+and its radical characteristic. In degrees four and six allow a factor
+two for the determinant. In degree three the extra sign is central,
+since \(\mathrm O_3=\{\pm I\}\times\mathrm{SO}_3\). This proves the
+improvements.
+
+Consider a real irreducible summand of an orthogonal realization of
+\(H\), using an averaged inner product. We claim its image costs at most
+\[
+ A(d,k)=k!\max\{U_d^k,P_d^{\lfloor k/2\rfloor}\}
+       \quad\text{for some }d k\text{ equal to its real dimension}.
+ \tag{15.15}\label{eq:15.15}
+\]
+If its complexification is reducible, it is the direct sum of a complex
+irreducible summand and its conjugate, since their sum is defined over
+\(\mathbb R\). The action on the first determines both. For \(l\)
+primitive blocks of dimension \(d\) there, use \(l!P_d^l\) and take
+\(k=2l\).
+
+Otherwise take \(k\) primitive blocks \(V_i\) of dimension \(d\) on
+the complexification. The complex bilinear extension of the form
+restricts either nondegenerately to every block or to zero on every
+block, by irreducibility for the stabilizer and transitivity. In the
+first case let \(N\) be the kernel of the permutation. Intersect \(N\)
+with the product of the radicals of the block stabilizer images.
+This is solvable and normal in the full image since the radicals are
+carried to one another. The cost is at most \(k!U_d^k\).
+
+In the second case join blocks when the form pairs them nontrivially.
+No vertex is isolated. On each block \(N\) acts as a sum of copies
+of a single irreducible representation, since its isotypic components
+are permuted by the primitive stabilizer. A nonzero pairing forces
+the two irreducible types to be dual. Thus an element of \(N\) acting
+by a scalar at one end acts by its inverse at the other. Testing one
+projective action per connected component detects the whole quotient
+of \(N\) by its block scalars. These scalars form an abelian normal
+subgroup of the full image, and there are at most \(\lfloor k/2\rfloor\)
+components. This proves \eqref{eq:15.15}.
+
+For clarity we give the entire finite comparison. Set \(B_0=1\)
+and, in order for \(1\le m\le70\), form
+\[
+ B_m=\max_{d,k\ge1,\ dk\le m} B_{m-dk}\,A(d,k).
+ \tag{15.16}\label{eq:15.16}
+\]
+This bounds products over all real summands. The term \((d,k)=(m,1)\)
+is \(U_m\). For the maximum \(D_m\) over the other terms the following
+table gives the maximizing degree within each range and the value there:
+\[
+\begin{array}{c|rrrr}
+ m&22,23&25\text{--}30&31\text{--}40&41\text{--}70\\ \hline
+ \operatorname*{arg\,max} D_m/(m+1)!&23&25&32&41\\
+ D_m\text{ there}&2P_8^2P_7&6P_8^3&24P_8^4&41!
+\end{array}
+\]
+All four ratios are less than \(2/3\). Here is reproducible pseudocode
+for the table, with integer powers and exact fractions.
+\begin{verbatim}
+B[0] = 1
+for m = 1,...,70:
+    D[m] = 0
+    for d = 1,...,m-1:
+        for k = 1,...,floor(m/d):
+            a = factorial(k) * max(U[d]^k, P[d]^floor(k/2))
+            D[m] = max(D[m], B[m-d*k] * a)
+    B[m] = max(U[m], D[m])
+\end{verbatim}
+Consequently equality requires one absolutely irreducible primitive
+summand. Apply the equality case of the primitive theorem and use
+that the center lies in the radical.
+\end{proof}
+
+Together with \eqref{eq:15.14} this proves the remaining upper bounds
+and the necessity of the equality condition in \eqref{eq:15.3}.
+For the examples see \S\ref{sec:15.7}.
 
 \subsection{Universal exact indices}\label{sec:15.6}
 
@@ -5775,12 +6007,62 @@ Thus \(\mathfrak S_b\) has trivial solvable radical.
 For \(n\ge4\) every normal polycyclic subgroup of the example consequently
 projects trivially to \(\mathfrak S_{n+1}\). Since the lattice is normal
 abelian, \(R=\Lambda\) and \([\Pi:R]=(n+1)!\), proving equality in the
-factorial bound for every \(n\ge71\). In dimension four the preimage of a point
+factorial bound for every degree stated in \eqref{eq:15.3}. In dimension four the preimage of a point
 stabilizer \(\mathfrak S_4\) is polycyclic of index five, since
 \(\mathfrak S_4\) has a normal Klein four group with quotient
 \(\mathfrak S_3\). Every finite index of a normal polycyclic subgroup is
 divisible by \(120\), whereas \(M(4)_{2'}=45\). Thus the odd-index assertion
 cannot in general include normality.
+
+\subsubsection*{Why the threshold is \(25\)}
+
+Let \(W=W(E_8)\) act on its root lattice. It contains \(-I\)
+by the eight orthogonal roots \(e_{2i-1}\pm e_{2i}\), \(1\le i\le4\),
+in the usual coordinates. The order of \(W\) is \(696729600\), and
+its composition factors are two groups of order two and a nonabelian
+simple group~\cite[Remark~2.5]{JKZ}. Thus for
+\(\overline W=W/\{\pm I\}\) the solvable radical has order at most two.
+If nontrivial it is central. A lift of a central element commutes with
+every simple reflection up to sign, hence exactly since the reflection
+has trace six. It preserves each simple root line, with equal signs
+on adjacent roots by orthogonality. The diagram is connected, so the
+lift is scalar. Thus \(\overline W\) has trivial radical.
+
+Use three copies of the lattice and the group
+\(W^3\rtimes\mathfrak S_3\) permuting them. The radical of
+\(\overline W^3\rtimes\mathfrak S_3\) intersects \(\overline W^3\)
+trivially by projection to each factor. It therefore centralizes
+\(\overline W^3\), which forces the
+permutation and then every entry to be trivial. The kernel on passing
+from the lattice semidirect product to this quotient is solvable.
+The resulting Euclidean crystallographic group in dimension \(24\)
+therefore has
+\[
+ [\Pi:R]=6\cdot348364800^3>25!.
+\]
+Thus \(25\) is the least dimension starting from which the factorial
+bound always holds.
+
+To see that this example is extremal, put \(w=|\overline W|\).
+In \eqref{eq:15.16} at \(m=24\), omitting only \((d,k)=(8,3)\)
+from the last maximization gives \(6!\,7200^6<6w^3\).
+For the omitted pair the complexification is irreducible since \(k\)
+is odd, and the totally isotropic case costs at most \(6P_8\).
+In the remaining case let \(h\le P_8\) be the order of the projective
+image of a block stabilizer on its block. It is the same for all three
+blocks. Modulo block scalars the permutation kernel embeds in the
+product of the three projective images. Since these scalars form an
+abelian normal subgroup, \eqref{eq:15.14} gives
+\[
+ [\Pi:R]\mid 6h^3.
+\]
+If the index exceeded \(6w^3\), it would equal \(6h^3\), since
+\(P_8^3<2w^3\). By \eqref{eq:15.13} this would imply
+\[
+ h\mid \prod_{p\le25}p^{\lfloor(b_p(24)-v_p(6))/3\rfloor}
+     =2^{15}3^5 5^2 7=4w .
+\]
+But \(w<h\le P_8<4w/3\) contains no divisor of \(4w\).
 
 \subsection{The least index without normality}\label{sec:15.8}
 
@@ -5830,7 +6112,7 @@ at \(4\), and its second derivative is positive thereafter, using
 Applying Lemma~\ref{lem:permutationorder} with \(b=n+1\) gives the two
 lower bounds in \eqref{eq:15.5} since \(24<4^3\).
 For the upper bounds we have \(f(n)\le M(n)_{2'}\) by the Sylow
-construction and \(f(n)\le(n+1)!\) for \(n\ge71\) by \eqref{eq:15.3}.
+construction and \(f(n)\le(n+1)!\) in the range given by \eqref{eq:15.3}.
 For each odd prime \(p\le n+1\), summing a geometric series in
 \eqref{eq:15.1} and using \(v_p(n!)\ge n/p-1\) gives
 \[
@@ -5853,9 +6135,246 @@ with weights \(\log p\) and dropping the nonpositive contribution from
  \log\bigl(M(n)_{2'}/n!\bigr)\le n\log 4+4n\log 2=n\log 64.
 \]
 Thus \eqref{eq:15.5} holds and \(\log f(n)=n\log n+O(n)\) by integral
-comparison for \(\log(n!)\). The bounds leave the exact unrestricted
-maximum undetermined. We also make no claim that \(71\) is the least
-threshold for the factorial estimate on the radical.
+comparison for \(\log(n!)\). We now determine the extremum for large \(n\).
+
+\subsubsection*{The symmetric group is eventually extremal}
+
+For a finite group \(H\) write \(v(H)\) for its least index of a
+solvable subgroup. Put
+\[
+ s(b)=\max\{|D|:D\le\mathfrak S_b,\ D\text{ solvable}\},\qquad
+ j(b)=v(\mathfrak S_b)=b!/s(b),\qquad \beta=24^{1/3}.
+\]
+Intersection and projection show that \(v\) cannot increase on taking
+subgroups or quotients. In particular \(j\) is nondecreasing. For a
+subgroup of a direct product the product of the individual bounds
+suffices, by intersection with a product of solvable subgroups.
+
+\begin{theorem}[Unrestricted extremum]\label{thm:unrestricted}
+For all sufficiently large \(n\),
+\[
+ f(n)=\max_{\substack{H\le\mathrm{GL}_n(\mathbb C)\\ H\text{ finite}}}
+                   v(H)=j(n+1).
+ \tag{15.17}\label{eq:15.17}
+\]
+In particular
+\(\log f(n)=\log((n+1)!)-(n/3)\log 24+O(\log n)\).
+\end{theorem}
+\begin{proof}
+The least polycyclic index in \(\Pi\) equals \(v(\Pi/R)\).
+Indeed the image of any polycyclic subgroup is solvable, and the full
+preimage of a solvable subgroup is polycyclic by \S\ref{sec:15.1}.
+Use the finite lift \(F\) of \S\ref{sec:15.5} for the upper bound.
+The example in \S\ref{sec:15.7} realizes \(j(n+1)\) for \(n\ge4\).
+It remains to bound \(v(H)\) for finite complex linear groups.
+
+We first need a uniform estimate, including the loss from rounding
+the permutation degree. On \(4^i\) letters the iterated wreath product
+of \(\mathfrak S_4\) has order \(\beta^{4^i-1}\), by induction starting
+at \(i=0\). For each base-four digit \(r\) in place \(i\), take \(r\)
+such blocks and let \(\mathfrak S_r\) permute them. The loss relative
+to \(\beta^{r4^i}\) is \(\beta^r/r!\le8\) for \(0\le r\le3\).
+Multiply over the digits and use Lemma~\ref{lem:permutationorder} to get
+\[
+ \frac{\beta^b}{8 b^{3/2}}\le s(b)\le\beta^{b-1}\qquad(b\ge1).
+ \tag{15.18}\label{eq:15.18}
+\]
+Thus for \(L(d)=(d+1)^{5/2}d!\) we have
+\[
+ (d+1)!\,\beta^{-d}\le j(d+1)\le 8 L(d)\,\beta^{-d}.
+\]
+
+\emph{Primitive groups.}
+Let \(H\) be primitive of degree \(d\), with \(d\) large, and make
+it unitary by averaging. If \([H:Z(H)]\le\exp(d/\log d)\), this
+already bounds \(v(H)\) by less than \(j(d+1)\).
+Otherwise Green's large primitive group theorem
+\cite[Proposition~4.2]{Green} gives a normal alternating subgroup
+\(\mathfrak A_t\) with \(t\gg d/(\log d)^4\).
+We use the formulation and numbering of the author's preprint
+cited with the published paper. Restriction is isotypic by primitivity.
+Writing the multiplicity as \(b\), the nontrivial irreducible type has
+degree at least \(t-1\) for large \(t\), and
+\(\operatorname{Aut}(\mathfrak A_t)=\mathfrak S_t\)
+\cite[Proposition~A.6]{Green}. Thus \(b(t-1)\le d\).
+By Schur's lemma the centralizer \(D\) of \(\mathfrak A_t\) in \(H\)
+embeds in \(\mathrm{GL}_b(\mathbb C)\), and \(H/D\le\mathfrak S_t\).
+
+If \(b=1\), \(D\) consists of scalars, so lifting a solvable subgroup
+gives \(v(H)\le j(t)\le j(d+1)\). If \(b\ge2\), use a solvable
+subgroup inside \(D\) itself. Jordan's theorem in its sharp large-degree
+form~\cite{Collins} gives \(v(D)\le C(b+1)!\) with an absolute \(C\),
+absorbing the finitely many small degrees. Since \(b=O((\log d)^4)\)
+and \(t\le d/2+1\),
+\[
+ v(H)\le t!\,C(b+1)!< (d+1)!\,\beta^{-d}
+\]
+for large \(d\), by taking logarithms. This proves the primitive
+bound. Enlarging a constant for small degrees gives the uniform
+estimate \(v(H)\le C_1 L(d)\beta^{-d}\) for all primitive groups.
+
+\emph{Imprimitive irreducible groups.}
+Take \(k\ge2\) blocks of least dimension \(d\), so \(n=dk\).
+If \(d=1\) the diagonal kernel is abelian and \(v(H)\le j(k)\).
+Otherwise pass to the kernel of the permutation of the blocks.
+Its actions are subgroups of the primitive block stabilizer images.
+Thus
+\[
+ \frac{v(H)}{(n+1)!\,\beta^{-n}}
+ \le \frac{k! C_1^k (d+1)^{5k/2}(d!)^k}{(dk+1)!}
+ \le \left(\frac{C_1(d+1)^{5/2}}{(k!)^{(d-1)/k}}\right)^k .
+\]
+Indeed \((dk)!/(d!)^k\ge(k!)^d\) by distributing \(d\) rows of
+\(k\) distinct objects, one object per row in each labeled block.
+The parenthesis tends to zero uniformly as \(dk\to\infty\) with
+\(d,k\ge2\). For large \(d\) use \((k!)^{1/k}\ge\sqrt2\),
+and for bounded \(d\) use \((k!)^{1/k}\to\infty\).
+This proves the eventual bound for all irreducibles, and hence also
+a uniform estimate \(C_2 L(n)\beta^{-n}\) for them in every degree.
+
+\emph{Reducible groups.}
+Suppose the irreducible degrees are \(d_1,\ldots,d_k\), \(k\ge2\),
+of sum \(n\). Then \(v(H)\le C_2^k\beta^{-n}\prod_i L(d_i)\).
+The ratios \(L(d+1)/L(d)=(d+1)(1+1/(d+1))^{5/2}\) increase for
+\(d\ge1\), by differentiation. Moving one degree at a time from a
+smaller part to a larger one gives
+\(\prod_i L(d_i)\le L(1)^{k-1}L(n-k+1)\).
+For \(k\ge3\), the ratio to \((n+1)!\beta^{-n}\) is therefore at most
+\[
+ C_2(C_2L(1))^{k-1}(n+1)^{3/2}(e/n)^{k-1}.
+\]
+Here \(n!/(n-k+1)!\ge(n/e)^{k-1}\), since the largest \(k-1\)
+integers have geometric mean at least \((n!)^{1/n}\ge n/e\).
+The bound tends uniformly to zero. For two parts both at least two,
+use \(L(2)L(n-2)\) instead, giving a ratio \(O(n^{-1/2})\).
+A single line alongside an irreducible of degree \(n-1\) costs no
+index, so the bound in that case is \(j(n)\le j(n+1)\) for large \(n\).
+This proves \eqref{eq:15.17}, and \eqref{eq:15.18} gives the logarithmic
+estimate.
+\end{proof}
+
+For completeness the permutation quantity in \eqref{eq:15.17} can
+be evaluated without enumerating subgroups (see also~\cite{SolvSeq}).
+Start with \(s(b)=b!\) for \(1\le b\le4\). For \(b>4\) take the
+maximum of
+\[
+ s(i)s(b-i)\quad(1\le i<b),\qquad
+ s(d)^k s(k)\quad(dk=b,\ d,k\ge2).
+ \tag{15.19}\label{eq:15.19}
+\]
+These values are attained by direct and wreath products, and the
+orbit and block arguments of Lemma~\ref{lem:permutationorder} suffice
+unless the group is primitive. For \(b=5,7,8,9,11,13\), the two
+constructions give at least \(24,144,1152,1296,6912,82944\),
+respectively. Compare the table in that lemma. At \(b=8\) the bound
+\(1344\) drops to \(448\). Indeed \(\mathrm{GL}_3(\mathbb F_2)\) is
+perfect since the elementary transvections generate it by elimination
+and each is a commutator using the third index. Its solvable subgroups
+are proper and cannot have index two.
+
+For \(b\ge16\) put \(q(b)=b^{1+\log_2 b}\). On sixteen letters
+the wreath product has order \(24^5\). We have \(2q(17)<24^5\)
+and \(q(19)<24^5\), since \(19^4<2^{17}\) and
+\(\max(2^4 17^{21},19^{21})<24^{20}\).
+On \(16\le b\le19\) let the remaining letters permute independently,
+so the construction gives at least \(2q(b)\). Thereafter add four
+letters at a time with an independent \(\mathfrak S_4\), since
+\((\log q)'(x)=(1+2\log_2 x)/x\le9/16\) for \(x\ge16\)
+and \(\exp(9/4)<24\). Thus a primitive solvable group never attains
+\(s(b)\) for \(b>4\), proving \eqref{eq:15.19}.
+
+\begin{corollary}[Equality without normality]\label{cor:extremal}
+For all sufficiently large \(n\), the least polycyclic index of \(\Pi\)
+equals \(f(n)\) if and only if
+\[
+ \Pi/R\cong\mathfrak A_m\quad\text{or}\quad
+ \Pi/R\cong\mathfrak S_m,\qquad
+ m\in\{n,n+1\},\qquad j(m)=j(n+1).
+\]
+All the indicated quotients occur. Excluding the two quotients
+of degree \(n+1\), the sharp upper bound is \(j(n)\).
+\end{corollary}
+\begin{proof}
+We first show that \(v(\mathfrak A_b)=j(b)\) for \(b\ge2\).
+Intersection with \(\mathfrak A_b\) gives a solvable subgroup of
+order at least \(s(b)/2\). For the reverse bound induct from \(2,3,4\).
+For an intransitive group consider the product of its orbit images.
+If any image contains an odd permutation, the sign cuts the order of
+the product in half. Otherwise apply induction on an orbit of size
+at least two, the trivial group being clear. For an imprimitive group
+apply the same argument to the kernel of the block permutation on
+its individual blocks. With \(k\) blocks of size \(d\) this gives
+an order bound \(s(k)s(d)^k/2\) for the group. The primitive bounds
+just proved are at most \(s(b)/2\) except possibly for \(b=5\).
+Here every proper subgroup of \(\mathfrak A_5\) has index at least
+five by simplicity and \(4!<60\), as required.
+
+Also \(j(b)>j(b-2)\) for \(b>4\). Otherwise a solvable subgroup
+of order \(s(b)=b(b-1)s(b-2)\) is transitive on ordered pairs of
+distinct letters, by bounding their stabilizers. This forces primitivity,
+which we just excluded.
+
+For a finite complex linear group \(H\) of large degree \(n\) attaining
+\(j(n+1)\), inspect the proof of Theorem~\ref{thm:unrestricted}.
+In the primitive case only multiplicity one with \(j(t)=j(n+1)\)
+survives. Thus \(t=n\) or \(n+1\), and the quotient by the scalar
+centralizer contains \(\mathfrak A_t\) inside \(\mathfrak S_t\).
+This quotient has trivial radical, so it is \(H/\operatorname{Rad}(H)\).
+The other cases with possible equality are a system of lines or a line
+plus an irreducible summand. Both require \(j(n)=j(n+1)\). This proves
+the classification whenever \(j(n)<j(n+1)\).
+
+If \(j(n)=j(n+1)\), in these last two cases pass to the permutation
+image on the sum-zero hyperplane or to the image on the irreducible
+summand, respectively. Both have degree \(n-1\) and the kernel is
+abelian. Quotienting by a solvable normal subgroup preserves both
+\(v\) and the quotient by the radical, by taking full preimages.
+Now \(j(n-1)<j(n)\), so the case just proved in degree \(n-1\)
+gives the conclusion. Apply \eqref{eq:15.14} for \(\Pi\).
+The converse follows from \(v(\mathfrak A_m)=v(\mathfrak S_m)=j(m)\).
+Use either permutation group on the sum-zero lattice of rank \(m-1\),
+adding a trivial lattice direction if \(m=n\), to realize each quotient.
+
+For the last assertion use the \emph{real} lift \(F\). In the primitive
+case on its complexification, multiplicity one now forces \(t\le n\)
+when the large alternating subgroup occurs. The bounds for small index over the center
+and for higher multiplicity are \(o(j(n))\) by the same factorial
+comparison. A system of lines costs at most \(j(n)\). For \(k,d\ge2\)
+the imprimitive bound is also \(o(j(n))\). Indeed the parenthesis
+in that estimate is at most \(\exp(-c d)\) for some \(c>0\) and
+large \(dk\), by the same two cases, absorbing the extra factor
+\(n+1\) when comparing with \(j(n)\).
+
+If \(F\) has a real invariant line or plane, its action there is
+solvable by orthogonality, so projection to the complement suffices.
+Otherwise a real splitting has dimensions \(a,n-a\ge3\). By
+Theorem~\ref{thm:unrestricted} and Jordan's theorem in bounded degrees,
+the uniform estimate \(C_3 L(a)\beta^{-a}\) applies to all finite
+linear groups. The product estimate is therefore at most
+\(C_3^2 L(3)L(n-3)\beta^{-n}=o(j(n))\).
+Finally, for a real irreducible with reducible complexification, one
+complex summand of dimension \(n/2\) is faithful and gives the same
+strict saving. The degree-\(n\) lattice example above attains \(j(n)\).
+\end{proof}
+
+\begin{corollary}\label{cor:hirsch}
+Theorem~\ref{thm:indices} holds for all virtually polycyclic groups of
+Hirsch length \(n\) with no nontrivial finite normal subgroup. The
+extremal values in that theorem, Theorem~\ref{thm:unrestricted}
+and Corollary~\ref{cor:extremal} are unchanged in this class.
+\end{corollary}
+\begin{proof}
+Take the normal finite-index poly-\(\mathbb Z\) subgroup \(H\)
+constructed in \S\ref{sec:15.1}. Its series has length \(n\) by the
+definition of Hirsch length. Indeed passage to finite index preserves
+the number of infinite cyclic factors by intersection, since each
+image has finite index in the corresponding factor. For \(n=0\) the
+group is finite and hence trivial under our hypothesis. For \(n>0\)
+the arguments from \S\ref{sec:15.2} on use only this length,
+\eqref{eq:15.6} and the group properties of \S\ref{sec:15.1}.
+In particular \(S\) in \S\ref{sec:15.6} is infinite by finite index.
+All the crystallographic witnesses belong to this class.
+\end{proof}
 
 \subsection{Actions with a finite kernel}\label{sec:15.9}
 
@@ -5883,11 +6402,11 @@ action of \(\mathfrak A_5^k\). Thus even with a fixed translation image
 the quantitative conclusions do not extend to arbitrary finite kernels.
 
 \section*{Formalization}
-The archived Stage-1 Lean~4 companion \texttt{Auslander-lean4-stage1-v110.tar.gz}
-covers the earlier v1.1.0 finite algebraic core. Its 121 theorems in 14 subject
+The archived Stage-1 Lean~4 companion treats part of the finite
+algebraic argument in an earlier text. Its 121 theorems in 14 subject
 modules cover finite permutations and descent at block boundaries, tensor
 allocation, Clifford and Hessian identities, and selected finite weight
-and orbit calculations. It does not formalize the new quantitative index
+and orbit calculations. It does not formalize the quantitative index
 results in Chapter~\ref{ch:15}. The main theorem, the dimension theorem,
 the logarithm lemma and the weight condition remain outside this
 formalization, as do the geometric and topological arguments in
@@ -5899,8 +6418,13 @@ They include the algebraic identities, inequalities and finite models
 for the earlier chapters. For Chapter~\ref{ch:15} they also test prime
 valuations, character orbits, congruence kernels, transfer and finite
 lifts. In dimensions through \(128\) they compare \(M(n)\) with the least
-common multiple of the witness orders from \S\ref{sec:15.6}. No proof
-of a general bound depends on those computations.
+common multiple of the witness orders from \S\ref{sec:15.6}.
+The finite comparison in Proposition~\ref{prop:realfinite} uses
+\eqref{eq:15.16} through degree \(70\). The script checks all its
+entries, the four reported maxima and the degree-\(24\) comparison
+in \S\ref{sec:15.7}. It also tests \eqref{eq:15.19}.
+The main and dimension theorems and the eventual equality
+\eqref{eq:15.17} require no numerical verification.
 
 \clearpage
 \pdfbookmark[1]{Author Contributions and Disclosure}{contributions}
@@ -6030,6 +6554,27 @@ Undergraduate Texts in Mathematics, Springer, New York, 1976.
 M.~J.~Collins,
 \href{https://doi.org/10.1515/JGT.2007.032}{On Jordan's theorem for complex linear groups},
 \emph{J. Group Theory} \textbf{10} (2007), 411--423.
+
+\bibitem{CollinsPrimitive}
+M.~J.~Collins,
+\href{https://doi.org/10.1016/j.jalgebra.2005.11.042}{Bounds for finite primitive complex linear groups},
+\emph{J. Algebra} \textbf{319} (2008), 759--776.
+
+\bibitem{JKZ}
+F.~Jouve, E.~Kowalski and D.~Zywina,
+\href{https://doi.org/10.5802/jtnb.649}{An explicit integral polynomial whose splitting field has Galois group \(W(E_8)\)},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{20} (2008), 761--782.
+
+\bibitem{Green}
+B.~Green,
+\href{https://doi.org/10.1215/00127094-2019-0074}{On the width of transitive sets: bounds on matrix coefficients of finite groups},
+\emph{Duke Math. J.} \textbf{169} (2020), 551--578.
+See also \href{https://arxiv.org/abs/1802.01904v3}{arXiv:1802.01904v3}.
+
+\bibitem{SolvSeq}
+D.~L.~Harden,
+\href{https://oeis.org/A099732}{Largest order of a solvable subgroup of the symmetric group \(S_n\)},
+\emph{The On-Line Encyclopedia of Integer Sequences}, A099732 (2004).
 
 \bibitem{Dixon}
 J.~D.~Dixon,
