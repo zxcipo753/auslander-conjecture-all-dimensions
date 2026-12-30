@@ -37,7 +37,7 @@
 \makeatletter
 \let\fulltitle\@title
 \renewcommand{\@title}{\parbox{.72\linewidth}{\centering\fulltitle}}
-\renewcommand{\l@section}{\addvspace{.52em}\@dottedtocline{1}{0pt}{1.8em}}
+\renewcommand{\l@section}{\addvspace{.17em}\@dottedtocline{1}{0pt}{1.8em}}
 \makeatother
 
 \begin{document}
@@ -54,6 +54,11 @@ discrete and faithful and at least one factor is noncompact. After passage to fi
 select jointly faithful discrete projections to disjoint subproducts. Their images admit classifying
 spaces whose dimensions sum to at most \(d-1\). In the crystallographic case, the nonzero top
 homology of the reduced compact quotient rules out such a noncompact factor.
+
+For faithful actions the solvable radical has index dividing Minkowski's
+integer \(M(n)\), with sharp upper bound \((n+1)!\) for \(n\ge71\).
+In positive dimension the universal exact indices for torsion-free or
+poly-\(\mathbb Z\) subgroups are precisely the positive multiples of \(M(n)\).
 \end{abstract}
 
 \begingroup
@@ -98,6 +103,20 @@ of the dimensions of classifying CW models for the individual images is at most 
 We require no normality of \(B\) in \(U\) or choice of an affine complement.
 The action is triangular in the coordinates of \eqref{eq:1.4}, with polynomial
 dependence on earlier layers.
+
+\subsection*{Quantitative bounds}
+
+For a faithful crystallographic group \(\Pi\), Theorem~\ref{thm:indices}
+bounds the index of its characteristic solvable radical \(R\) in two ways.
+It divides Minkowski's integer \(M(n)\) and is at most \((n+1)!\) for
+\(n\ge71\), with equality possible. For any chosen prime \(p\) we obtain
+a polycyclic subgroup of index dividing the prime-to-\(p\) part of \(M(n)\).
+There is also a normal subgroup with infinite cyclic series factors and
+index dividing \(\lvert\mathrm{GL}_n(\mathbb F_3)\rvert\). Without normality,
+\(M(n)\) is the least positive index at which every such \(\Pi\) in dimension
+\(n\ge1\) has a torsion-free subgroup. Chapter~\ref{ch:15} obtains these
+bounds directly from virtual polycyclicity, independently of the indices
+used to prove the main theorem.
 
 \subsection*{Historical context}
 
@@ -5169,14 +5188,719 @@ values of a proper bounded-below Morse function. There are finitely many
 critical points per band, giving cells of their indices and hence a CW
 model by exhaustion.
 
+\section{Quantitative Bieberbach--Auslander index bounds}\label{ch:15}
+
+In this chapter \(\Pi\le\operatorname{Aff}(\mathbb R^n)\) acts properly
+discontinuously and cocompactly. The action is faithful and point stabilizers
+may be nontrivial. A poly-\(\mathbb Z\) group has a finite subnormal series
+with infinite cyclic factors. Such a group is torsion-free by induction
+along the series. For a prime \(p\) write \(v_p\) for the prime valuation
+and \(a_{p'}=a/p^{v_p(a)}\) for \(a\) a positive integer. Put
+\[
+ r_p(n)=\left\lfloor\frac{n}{p-1}\right\rfloor,\qquad
+ b_p(n)=r_p(n)+v_p(r_p(n)!)
+       =\sum_{j\ge0}\left\lfloor\frac{n}{p^j(p-1)}\right\rfloor .
+ \tag{15.1}\label{eq:15.1}
+\]
+The equality counts the multiples of each \(p^j\), \(j\ge1\), in the
+factorial. Thus \(b_2(n)=n+v_2(n!)\). Define
+\[
+ M(n)=\prod_{p\ \mathrm{prime}}p^{b_p(n)},\qquad
+ J_3(n)=\lvert\mathrm{GL}_n(\mathbb F_3)\rvert
+       =3^{n(n-1)/2}\prod_{i=1}^n(3^i-1).
+ \tag{15.2}\label{eq:15.2}
+\]
+Only primes \(p\le n+1\) contribute to \(M(n)\). Empty products are one
+and \(\mathrm{GL}_0\) is trivial. An index is \emph{universal} for a
+given subgroup property in dimension \(n\) if every such \(\Pi\) has a
+subgroup with that property and exactly that index.
+
+\begin{theorem}[Quantitative indices]\label{thm:indices}
+For every \(n\ge0\) the following assertions hold.
+\begin{enumerate}
+\item The largest solvable normal subgroup \(R\) of \(\Pi\) is
+characteristic and polycyclic. We have
+\[
+ [\Pi:R]\mid M(n),\qquad
+ [\Pi:R]\le(n+1)!\quad\text{if }n\ge71.
+ \tag{15.3}\label{eq:15.3}
+\]
+For each \(n\ge71\) the latter bound is optimal for normal polycyclic
+subgroups.
+\item For every specified prime \(p\) there is a polycyclic subgroup
+\(\Sigma\) containing \(R\) with \([\Pi:\Sigma]\mid M(n)_{p'}\).
+In particular one can obtain odd index dividing \(M(n)_{2'}\).
+The subgroup can depend on \(p\) and need not be normal.
+\item There are poly-\(\mathbb Z\) subgroups \(S\le R\) and
+\(\Sigma_3\triangleleft\Pi\) with
+\[
+ [\Pi:S]\mid M(n),\qquad [\Pi:\Sigma_3]\mid J_3(n).
+ \tag{15.4}\label{eq:15.4}
+\]
+\item For \(n\ge1\) the set of universal indices for torsion-free
+subgroups is \(M(n)\mathbb Z_{>0}\). The same set occurs for
+poly-\(\mathbb Z\) subgroups, even if they must lie in \(R\).
+Neither assertion requires normality. For \(n=0\) the only index is \(1\).
+\end{enumerate}
+\end{theorem}
+
+Write \(f(n)\) for the supremum, over the groups above, of the least index
+of a polycyclic subgroup, with no normality requirement. We shall also prove
+\[
+ \frac{(n+1)!}{4^n}\le
+ \frac{(n+1)!}{24^{n/3}}\le f(n)\le M(n)_{2'}\le 64^n n!,
+ \tag{15.5}\label{eq:15.5}
+\]
+as well as \(f(n)\le(n+1)!\) for \(n\ge71\).
+
+\subsection{The group and its dimension}\label{sec:15.1}
+
+For \(n=0\) the affine group is trivial and \(M(0)=J_3(0)=f(0)=1\).
+In dimension one any element of \(\Pi\) of slope different from one fixes a point,
+so has finite order by properness and must have slope \(-1\). Thus the
+translations have index one or two. They form a discrete cocompact subgroup
+of the line, hence are infinite cyclic. In particular \(R=\Pi\),
+\(f(1)=1\) and \(M(1)=J_3(1)=2\). Subgroups of the translations realize
+every even index. The reflection group generated by \(x\mapsto-x\) and
+\(x\mapsto 1-x\) forces even index for any torsion-free subgroup, since
+the first reflection acts without fixed points on its cosets.
+
+Take \(n\ge1\). Our only input from the Auslander proof is virtual
+polycyclicity (\S\ref{sec:13.6}). Subgroups inherit a polycyclic or
+poly-\(\mathbb Z\) series by intersection and deletion of repetitions.
+Extensions within either class stay in that class by lifting the quotient
+series and appending the kernel series. Every subgroup \(Y\le\Pi\) is
+finitely generated. Indeed, for a finite-index polycyclic subgroup \(P\)
+the group \(Y\cap P\) is finitely generated by its series and has index
+at most \([\Pi:P]\) in \(Y\). It follows that every solvable subgroup
+is polycyclic, by refining the finitely generated abelian factors of
+the derived series. Conversely polycyclic groups are solvable.
+
+Ascending chains of subgroups stabilize, since their union is finitely
+generated. A maximal solvable normal subgroup therefore exists. The product
+of two solvable normal subgroups is again solvable and normal, by taking
+the quotient by one of them. Hence this maximal subgroup \(R\) contains
+all the others and is characteristic. It has finite index since it contains
+the intersection of the finitely many conjugates of a finite-index
+polycyclic subgroup.
+
+Choose a normal poly-\(\mathbb Z\) subgroup \(H\) of finite index in \(\Pi\).
+Here is the construction. In a polycyclic group proceed by induction on
+a cyclic series, starting with the trivial group. If the first quotient
+by a normal term \(B\) is finite, the subgroup obtained in \(B\) suffices.
+For an infinite cyclic quotient make the subgroup obtained in \(B\)
+characteristic in \(B\) by intersecting all subgroups of its index.
+There are finitely many by the coset actions of the finitely generated
+group \(B\). Adjoin a lift of a generator of the quotient. It normalizes
+the intersection and no nonzero power of the lift belongs to \(B\), so
+this gives the required cyclic extension of finite index. Apply this
+construction inside a finite-index polycyclic subgroup of \(\Pi\) and
+intersect all conjugates in \(\Pi\).
+
+Every finite-index subgroup acts cocompactly, since finitely many
+translates of a compact covering set by coset representatives suffice.
+The action of \(H\) is free, since stabilizers are finite. Its quotient
+of \(\mathbb R^n\) is a closed aspherical \(n\)-manifold. Thus the highest
+degree of nonzero homology of \(H\) over \(\mathbb F_2\) is \(n\).
+It also equals the length of any poly-\(\mathbb Z\) series of \(H\).
+Indeed, start with the point and use the mapping torus sequence of
+\S\ref{sec:14.3} for each extension by \(\mathbb Z\), which splits by a
+lift of the generator. If the highest group is one-dimensional in degree
+\(j\), the new group in degree \(j+1\) is its invariant subspace, again
+one-dimensional since the field is \(\mathbb F_2\). Higher groups vanish.
+This proves the length assertion independently of the chosen series.
+
+A finite normal subgroup of \(\Pi\) fixes an affine subspace, nonempty
+by averaging a point. Its full fixed set is \(H\)-invariant by normality.
+The quotient of this contractible set by \(H\) is another classifying
+manifold, so has dimension at least \(n\) by the same homology class.
+The fixed set is therefore the whole space. Faithfulness gives
+\[
+ \Pi\text{ has no nontrivial finite normal subgroup.}
+ \tag{15.6}\label{eq:15.6}
+\]
+
+\subsection{An integral representation and its kernel}\label{sec:15.2}
+
+Starting with \(H\), replace each nontrivial term \(B\) by the kernel of
+its map to its abelianization modulo torsion. This kernel is characteristic
+in \(B\), hence normal in \(\Pi\) by induction. The free abelian quotient
+has positive rank since a nontrivial poly-\(\mathbb Z\) group maps onto
+\(\mathbb Z\). The process stops. At each stage the sum of the ranks
+already obtained plus the length of a poly-\(\mathbb Z\) series of the
+remaining term is \(n\), by concatenation and \S\ref{sec:15.1}.
+
+Refine each free abelian factor by intersecting it with a composition
+series of rational invariant subspaces for conjugation by \(\Pi\).
+These intersections are saturated, since a rational subspace contains a
+vector whenever it contains a nonzero integer multiple of it. Thus we have
+\[
+ H=H_0\supset H_1\supset\cdots\supset H_t=1,\qquad
+ L_i=H_i/H_{i+1},\qquad \sum_{i=0}^{t-1}\operatorname{rank}L_i=n .
+\]
+All terms are normal in \(\Pi\), each \(L_i\) is free abelian and
+\(L_i\otimes\mathbb Q\) is irreducible. Simultaneous conjugation gives
+\[
+ \rho:\Pi\longrightarrow\prod_{i=0}^{t-1}\mathrm{GL}(L_i)
+         \le\mathrm{GL}_n(\mathbb Z),\qquad
+ E=\ker\rho,\qquad K=\rho(\Pi).
+ \tag{15.7}\label{eq:15.7}
+\]
+The lattices here come from the series. We impose no lattice condition on
+the given affine coordinates.
+
+\begin{lemma}\label{lem:centraltransfer}
+The group \(E\) is nilpotent and poly-\(\mathbb Z\).
+\end{lemma}
+\begin{proof}
+Put \(B_i=E\cap H_i\). Then \([E,B_i]\le B_{i+1}\) and \([E:B_0]\)
+is finite. To account for the finite quotient, construct subgroups
+\(E_i\triangleleft\Pi\) with \(B_i\le E_i\le E\) and \([E_i:B_i]\)
+finite, starting at \(E_0=E\).
+
+In \(D=E_i/B_{i+1}\) the subgroup \(Z=B_i/B_{i+1}\) is central and
+free abelian of index \(a=[E_i:B_i]\). Write \(Z\) additively. The map
+\[
+ D\longrightarrow Z\otimes\mathbb Q,\qquad x\longmapsto
+                 \frac{1}{a}[x^a]
+ \tag{15.8}\label{eq:15.8}
+\]
+is a homomorphism, where brackets denote the vector of an element of
+\(Z\). Indeed \(x^a\in Z\) by Lagrange's theorem in \(D/Z\). For coset representatives
+\(t_j\) write \(xt_j=t_{\pi_x(j)}z_j(x)\). Then
+\(z_j(xy)=z_{\pi_y(j)}(x)+z_j(y)\), so \(T(x)=\sum_j z_j(x)\) is a
+homomorphism. Centrality gives \(T(z)=az\) on \(Z\). Applying \(T\) to
+\(x^a\) gives \(aT(x)=a[x^a]\), so the map in \eqref{eq:15.8} is \(T/a\).
+
+Let \(E_{i+1}\) be the kernel of the composite on \(E_i\).
+Formula~\eqref{eq:15.8} is equivariant for conjugation by \(\Pi\), and
+restricts to the natural inclusion on \(Z\). Hence \(E_{i+1}\) is normal
+in \(\Pi\), its intersection with \(B_i\) is \(B_{i+1}\), and
+\([E_{i+1}:B_{i+1}]\le[E_i:B_i]\). The quotient \(E_i/E_{i+1}\) embeds
+in \(a^{-1}Z\) and is free abelian of finite rank. Conjugation by \(E\)
+is trivial there since it is trivial on \(Z\). Finally \(B_t=1\), so
+\(E_t\) is finite and \eqref{eq:15.6} gives \(E_t=1\). This central
+series admits the required cyclic refinement.
+\end{proof}
+
+\begin{lemma}\label{lem:diagonalimage}
+The group \(K\) has a normal subgroup \(A\) of finite index which is
+simultaneously diagonalizable over \(\overline{\mathbb Q}\).
+\end{lemma}
+\begin{proof}
+The identity component of the complex Zariski closure of \(K\) is solvable.
+In fact the closure of a finite-index solvable subgroup is solvable by
+the derived word identities. Finitely many translates of this closed
+subgroup cover the closure of \(K\), so it contains the identity component.
+Intersect that component with \(K\) to obtain \(A\).
+
+On each factor in \eqref{eq:15.7} the Lie--Kolchin theorem~\cite{Borel}
+gives a common eigenvector for \(A\) over \(\mathbb C\). There is one over
+\(\overline{\mathbb Q}\), since for a finite generating set the eigenvalues
+are algebraic and the simultaneous equations are linear. In this factor
+the span over \(\overline{\mathbb Q}\) of all common eigenvectors is
+\(K\)-invariant by normality. It is Galois invariant by rationality of the
+matrices. Its unique reduced row echelon basis is therefore rational.
+Irreducibility over \(\mathbb Q\) forces the span to be the full factor.
+Choosing such eigenbases on all factors proves the lemma.
+\end{proof}
+
+\subsection{One index for all primes}\label{sec:15.3}
+
+Using Lemma~\ref{lem:diagonalimage}, decompose \(V=\overline{\mathbb Q}^{\,n}\)
+into the distinct character spaces of \(A\). Define
+\[
+ V=\bigoplus_{\chi\in X}V_\chi,\qquad
+ C=\{g\in K:\ g\text{ acts by a scalar on each }V_\chi\}.
+\]
+Here \(av=\chi(a)v\) for \(a\in A\) and \(v\in V_\chi\). Normality of
+\(A\) makes \(K\) permute the spaces. Thus \(A\le C\triangleleft K\),
+and \(C\) is finitely generated abelian of finite index. Choose a free
+abelian complement \(C_f\) to its finite torsion subgroup \(C_{\mathrm{tor}}\).
+We will bound the single integer
+\[
+ J=[K:C_f]=[K:C]\,|C_{\mathrm{tor}}|.
+ \tag{15.9}\label{eq:15.9}
+\]
+It is independent of the choice of complement. Set
+\(S=\rho^{-1}(C_f)\). Lemma~\ref{lem:centraltransfer} implies that \(S\)
+is poly-\(\mathbb Z\), and the normal solvable subgroup \(\rho^{-1}(C)\)
+lies in \(R\). In particular \(S\le R\) and \([\Pi:R]\mid J=[\Pi:S]\).
+
+\begin{lemma}\label{lem:oddreduction}
+For each odd prime \(q\) the kernel \(K(q)\) of reduction of \(K\)
+modulo \(q\) is contained in \(C\) and torsion-free. Consequently
+\[
+ J\mid [K:K(q)]\mid
+ |\mathrm{GL}_n(\mathbb F_q)|=q^{n(n-1)/2}\prod_{i=1}^n(q^i-1).
+ \tag{15.10}\label{eq:15.10}
+\]
+\end{lemma}
+\begin{proof}
+An eigenvalue of \(g=I+qB\in K(q)\) has the form \(1+q\beta\) with
+\(\beta\) an algebraic integer. The same holds for the eigenvalues of
+\(g^{-1}\), hence for all eigenvalue ratios of \(g\). If \(1+q\beta\)
+is a root of unity, every conjugate of \(\beta\) has modulus at most
+\(2/q<1\). Its integral norm forces \(\beta=0\).
+
+Some positive power \(g^a\) belongs to \(A\). It is diagonalizable and
+invertible, so \(g\) is diagonalizable, since the polynomials
+\(X^a-\lambda\) for distinct eigenvalues \(\lambda\) of \(g^a\) have
+simple, disjoint roots. By the ratio test distinct eigenvalues of \(g\)
+remain distinct on powering. Each \(V_\chi\) lies in a single eigenspace
+of \(g^a\), hence of \(g\). This gives \(g\in C\), and if \(g\) has
+finite order all its eigenvalues are one, so \(g=I\). Now \(C_{\mathrm{tor}}\)
+injects into \(C/K(q)\), which proves the divisibilities. Counting ordered
+bases gives the order \(\prod_{j=0}^{n-1}(q^n-q^j)\) in \eqref{eq:15.10}.
+\end{proof}
+
+In particular \(K(3)\) is finitely generated free abelian by
+Lemma~\ref{lem:oddreduction}. Taking
+\(\Sigma_3=\rho^{-1}(K(3))\) gives the normal poly-\(\mathbb Z\) subgroup
+in \eqref{eq:15.4} by Lemma~\ref{lem:centraltransfer}.
+
+For an odd prime \(p\) choose a generator \(u\) of \(\mathbb F_p^\times\).
+Of its \(p\) lifts modulo \(p^2\) exactly one has \((p-1)\)-st power
+one modulo \(p^2\), by expanding \((u+kp)^{p-1}\). Choose any other
+lift and, by Dirichlet's theorem~\cite[pp.~146--156]{Apostol}, an odd prime \(q\)
+in this reduced residue class. Then \(p\mid q^i-1\) exactly when
+\(i=(p-1)j\), in which case
+\[
+ v_p(q^{(p-1)j}-1)=1+v_p(j).
+\]
+Indeed \(q^{p-1}-1\) has valuation one. For \(p\mid x\) and \(x\ne0\),
+the binomial expansion of \((1+x)^p-1\) has first term \(px\) and
+all later terms have strictly higher valuation. An exponent prime to
+\(p\) preserves the valuation of the difference from one. Summation in
+\eqref{eq:15.10} now gives \(v_p(J)\le b_p(n)\), including zero for
+\(p>n+1\).
+
+\subsection{The power of two}\label{sec:15.4}
+
+At \(q=3\) the order in \eqref{eq:15.10} has \(2\)-adic valuation
+\(n+\lfloor n/2\rfloor+v_2(n!)\), by the calculation below.
+To obtain the exact exponent in \eqref{eq:15.1} we separate the
+Galois orbits of characters. We first recall the finite rational case
+of the Minkowski--Schur bound~\cite{Minkowski,Schur,Feit}.
+
+\begin{lemma}\label{lem:rationalorder}
+If \(B\le\mathrm{GL}_m(\mathbb Q)\) is finite, then \(|B|\mid M(m)\).
+\end{lemma}
+\begin{proof}
+Take a Sylow \(p\)-subgroup \(P\) and let \(\tau\) be its trace in
+degree \(m\). For an element \(x\) of \(P\), rationality groups the
+nontrivial eigenvalues into full sets of primitive \(p^j\)-th roots.
+Indeed \(\Phi_{p^j}(X)=\sum_{i=0}^{p-1}X^{ip^{j-1}}\) is irreducible
+by Eisenstein after translating \(X\) by one. A block for \(j=1\) has
+dimension \(p-1\) and trace \(-1\). For \(j>1\) the dimension is
+\(p^{j-1}(p-1)\) and the trace is zero. In both cases the loss from
+the identity trace is a positive multiple of \(p\), at most \(p/(p-1)\)
+times the dimension. Since finite order implies diagonalizability,
+\(x\ne1\) gives
+\[
+ m-\tau(x)\in\{p,2p,\ldots,rp\},\qquad r=r_p(m).
+\]
+The function \(\prod_{i=1}^r(\tau-m+ip)\) vanishes off the identity,
+whereas its value at the identity is \(p^r r!\). Its average over \(P\)
+is an integer. Each monomial \(\tau^k\) averages to the dimension of the
+invariants in the \(k\)-th tensor power by the averaging projection,
+including \(k=0\). Thus \(|P|\mid p^r r!\), as required for each \(p\).
+\end{proof}
+
+Let \(K_0\) be the kernel of the permutation action of \(K\) on \(X\).
+This action commutes with that of the absolute Galois group of \(\mathbb Q\)
+since the matrices are rational. For each Galois orbit \(O\) choose
+\(\chi\in O\) and put
+\[
+ D_\chi=\mathbb Q(\chi(a):a\in A),\qquad
+ d=[D_\chi:\mathbb Q]=|O|,\qquad m=\dim V_\chi .
+\]
+The field is generated by finitely many algebraic eigenvalues and its
+pointwise stabilizer is precisely the stabilizer of \(\chi\), proving
+the orbit formula. Elimination in the eigenvector equations gives a
+basis of \(V_\chi\) consisting of vectors in \(D_\chi^n\). The matrices
+of \(K_0\) in this basis have entries in \(D_\chi\), since the images
+of the basis vectors also lie in \(D_\chi^n\). The projective image
+\(P_\chi\le\mathrm{PGL}_m(D_\chi)\) is finite since \(A\) acts by
+scalars and has finite index. A rational matrix acting by a scalar on
+\(V_\chi\) does so on every conjugate space, with the conjugate scalar.
+Consequently
+\[
+ K_0/C\hookrightarrow\prod_O P_\chi,\qquad
+ C_{\mathrm{tor}}\hookrightarrow\prod_O\mu(D_\chi),
+\]
+where \(\mu(D)\) denotes the roots of unity in \(D\). This group is
+finite, since the monic minimal polynomials have bounded degree and
+integral coefficients bounded by the elementary symmetric sums of
+numbers of modulus one.
+
+Let \(t_{d,m}\) count the orbits of type \((d,m)\), each of dimension
+\(dm\) in total. The permutation image on the orbits embeds in
+\(\prod_{d,m}\mathfrak S_{t_{d,m}}\). In its kernel the permutations of
+one orbit commute with a transitive Galois action. The centralizer acts
+freely, since fixing one point forces fixing all its translates. Its
+order divides \(d\). The common kernel on all individual orbits is
+\(K_0\). Factoring \([K:C]\) through \(K_0\) in \eqref{eq:15.9} gives
+\[
+ v_2(J)\le\sum_{d,m}v_2(t_{d,m}!)
+   +\sum_O\bigl(v_2(d)+v_2(|P_\chi|)+v_2(|\mu(D_\chi)|)\bigr).
+ \tag{15.11}\label{eq:15.11}
+\]
+
+\begin{lemma}\label{lem:orbitbound}
+The summand for each orbit in the second sum of \eqref{eq:15.11}
+is at most \(dm+v_2((dm)!)\).
+\end{lemma}
+\begin{proof}
+For \(d=1\) the eigenvalues \(\chi(a)\) are rational algebraic units,
+hence in \(\{1,-1\}\). Here integrality of \(a\) and \(a^{-1}\) is
+used. Thus the linear image of \(K_0\) on \(V_\chi\) is finite. Adjoining
+\(-I\) gives a finite subgroup of \(\mathrm{GL}_m(\mathbb Q)\) of order
+\(2|P_\chi|\), since the only rational scalars of finite order are
+\(\pm1\). Lemma~\ref{lem:rationalorder} gives exactly the required
+upper bound \(b_2(m)\).
+
+Suppose \(d\ge2\) and set \(s=\lfloor\log_2 d\rfloor\). A finite
+subgroup of a field's multiplicative group is cyclic. If its roots
+of unity contain an element of order \(2^a\), \(a\ge1\), then the
+cyclotomic degree \(2^{a-1}\) divides \(d\). Hence
+\[
+ v_2(|\mu(D_\chi)|)\le1+v_2(d).
+\]
+We claim that
+\[
+ v_2(|P_\chi|)\le(2+s)(m-1)+v_2(m!).
+ \tag{15.12}\label{eq:15.12}
+\]
+Choose one matrix for each projective element. To reduce the finite
+multiplication table, take an integral primitive element \(\theta\) of
+\(D_\chi\). In the ring \(\mathbb Z[\theta,1/N]\), for a suitable integer
+\(N>0\), include all entries, inverse determinants, the nonzero scalar
+factors in the multiplication table and their inverses. For each pair
+of distinct projective elements also include the inverse of one nonzero
+two-row minor of their vectorized matrices written as two columns.
+This is possible by writing the finitely many numbers in the power basis
+and clearing denominators. By Dirichlet's theorem choose a prime
+\(q\equiv3\pmod8\) with \(q\nmid N\). Mapping \(\theta\) to a root of
+an irreducible factor of its minimal polynomial modulo \(q\) gives a
+homomorphism to \(\mathbb F_{q^f}\) for some \(1\le f\le d\). The
+determinants stay nonzero, the products agree projectively and the
+minors keep the classes distinct. Thus reduction embeds \(P_\chi\)
+in \(\mathrm{PGL}_m(\mathbb F_{q^f})\).
+
+Dividing the linear group order by \(q^f-1\) leaves valuation
+\(\sum_{i=2}^m v_2(q^{fi}-1)\). For odd \(k\) one has
+\(v_2(q^k-1)=1\), and for even \(k\) it is \(2+v_2(k)\).
+Indeed \(v_2(q^2-1)=3\), odd powers preserve the valuation of the
+difference from one and each subsequent squaring adds one since
+\(q^2\equiv1\pmod8\). Thus \(v_2(q^{fi}-1)\le2+s+v_2(i)\),
+giving \eqref{eq:15.12}.
+
+Adding the three contributions gives at most
+\[
+ (2+s)(m-1)+1+2v_2(d)+v_2(m!).
+\]
+Both \(2+s\) and \(1+2v_2(d)\) are at most \(d+v_2(d!)\), since
+\(v_2(d)\le s\le d-1\) and \(v_2(d!)\ge\max\{1,v_2(d)\}\).
+The claim follows from \((d!)^m m!\mid(dm)!\), by permuting \(m\)
+blocks of size \(d\) and permuting within them.
+\end{proof}
+
+On the \(n=\sum_{d,m}dm\,t_{d,m}\) positions use the same block argument
+separately for each type. It gives
+\[
+ \prod_{d,m}\bigl(((dm)!)^{t_{d,m}}\,t_{d,m}!\bigr)\mid n!.
+\]
+Lemma~\ref{lem:orbitbound} and \eqref{eq:15.11} therefore give
+\(v_2(J)\le n+v_2(n!)\). Together with the odd prime bounds this proves
+\[
+ [\Pi:R]\mid[\Pi:S]=J\mid M(n).
+ \tag{15.13}\label{eq:15.13}
+\]
+
+For a specified prime \(p\), take \(\Sigma\) to be the preimage of a
+Sylow \(p\)-subgroup of \(\Pi/R\), allowing the trivial subgroup.
+Every nontrivial finite \(p\)-group has nontrivial center by the class
+equation, so induction on the order gives solvability. Hence \(\Sigma\)
+is solvable and therefore polycyclic by \S\ref{sec:15.1}. Its index is
+\([\Pi:R]_{p'}\), which divides \(M(n)_{p'}\).
+
+\subsection{A finite lift and the factorial bound}\label{sec:15.5}
+
+The factor \((n+1)!\) comes from the complex Jordan theorem.
+We give the passage to a finite group explicitly. On the complexification
+of the character decomposition let \(T\) be the full group of independent
+nonzero scalars on the spaces \(V_\chi\). Then
+\(T\cong(\mathbb C^\times)^{|X|}\), \(K\) normalizes \(T\), and
+\(K\cap T=C\). In particular
+\[
+ Q=TK/T\cong K/C
+\]
+is finite. We will find a finite subgroup of \(TK\) mapping onto \(Q\).
+
+Put \(a=|Q|\) and take representatives \(u_x\) of \(x\in Q\), with
+\(u_1=1\). Conjugation by \(u_x\) induces an action of \(Q\) on \(T\)
+since \(T\) is abelian. Write
+\[
+ u_xu_y=c(x,y)u_{xy},\qquad b(x)=\prod_{z\in Q}c(x,z).
+\]
+Associativity gives \(c(x,y)c(xy,z)={}^{x}c(y,z)c(x,yz)\).
+Multiplying over \(z\) yields
+\[
+ c(x,y)^a=b(x)\,{}^{x}b(y)\,b(xy)^{-1}.
+\]
+Choose \(r_x\in T\) coordinatewise with \(r_x^a=b(x)^{-1}\) and
+\(r_1=1\). For \(w_x=r_xu_x\), the new factors
+\(r_x\,{}^{x}r_y\,c(x,y)r_{xy}^{-1}\) have \(a\)-th power one.
+Thus, with \(T[a]=\{t\in T:t^a=1\}\),
+\[
+ F=\bigcup_{x\in Q}T[a]w_x
+\]
+is finite, contains the identity and is closed under multiplication
+because the action preserves \(T[a]\). Hence \(F\) is a finite subgroup
+of \(\mathrm{GL}_n(\mathbb C)\) surjecting onto \(Q\). The argument
+requires neither a splitting nor a lift to \(K\).
+
+For any abelian normal subgroup \(B\) of \(F\), its image \(\bar B\)
+in \(Q\) is abelian normal. Its preimage in \(K\) is an extension of
+\(\bar B\) by \(C\), hence solvable. The further preimage in \(\Pi\)
+is solvable by Lemma~\ref{lem:centraltransfer} and normal, hence contained
+in \(R\). Since \(F/B\) maps onto \(Q/\bar B\), we obtain
+\[
+ [\Pi:R]\le[Q:\bar B]\le[F:B].
+ \tag{15.14}\label{eq:15.14}
+\]
+For \(n\ge71\), Collins's theorem~\cite{Collins} gives an abelian normal
+\(B\) of index at most \((n+1)!\) in every finite subgroup of
+\(\mathrm{GL}_n(\mathbb C)\). This proves the second bound in
+\eqref{eq:15.3}. The classification of finite simple groups enters through
+this published refinement of Jordan's theorem~\cite{Jordan}. For the earlier
+post-classification estimate see Weisfeiler~\cite{Weisfeiler}.
+
+The degree threshold \(71\) here is the one in Collins's theorem.
+The order problem for finite rational matrix groups~\cite{Feit,Friedland}
+is distinct. In fact the lift \(F\) need not even be conjugate into
+\(\mathrm{GL}_n(\mathbb Q)\). Take \(K\) generated by the cyclic shift on
+the plane of coordinate sum zero in \(\mathbb Q^3\), as in the next
+subsection. Its Zariski identity component is trivial and no nonidentity
+shift is scalar on this plane. Thus the construction gives \(A=C=1\),
+\(a=3\), and \(F\) contains a primitive cube root of unity times the
+identity, with nonrational trace. The divisibility proof in
+\S\S\ref{sec:15.3}--\ref{sec:15.4} works directly with \(K\).
+
+\subsection{Universal exact indices}\label{sec:15.6}
+
+Fix \(n\ge1\). Since \(S\) has finite index, it acts cocompactly on
+\(\mathbb R^n\) and is infinite. Its poly-\(\mathbb Z\) series gives a
+surjection to \(\mathbb Z\). For \(M(n)\mid D\), put \(k=D/[\Pi:S]\),
+an integer by \eqref{eq:15.13}. The inverse image of \(k\mathbb Z\) is
+poly-\(\mathbb Z\), lies in \(R\), and has index \(D\) in \(\Pi\).
+
+For the converse, any finite subgroup \(B\) of a group \(\Gamma\) acts
+freely on the left cosets of any torsion-free subgroup \(Y\), since
+a stabilizer is \(B\cap gYg^{-1}\). Thus \(|B|\mid[\Gamma:Y]\) whenever
+the index is finite. We now realize each prime power in \eqref{eq:15.1}.
+
+For a prime \(p\le n+1\) use the cyclic shift on
+\[
+ L(p)=\{(x_1,\ldots,x_p)\in\mathbb Z^p:\ \textstyle\sum_i x_i=0\}.
+\]
+This lattice has rank \(p-1\) and the shift acts faithfully, since a
+nonidentity shift moves \(e_1-e_2\). Put \(r=r_p(n)\). Take independent
+shifts on \(r\) copies and permute the copies, acting trivially on the
+remaining \(n-r(p-1)\) coordinates. The resulting group
+\[
+ B_p=(\mathbb Z/p\mathbb Z)^r\rtimes\mathfrak S_r,\qquad |B_p|=p^r r!,
+\]
+acts faithfully since the permutation of the summands is detected first
+and then the individual shifts. In a lattice basis this realizes
+\(B_p\le\mathrm{GL}_n(\mathbb Z)\). The group
+\(\mathbb Z^n\rtimes B_p\) acts crystallographically by translations
+and these linear maps. A full lattice already acts properly and
+cocompactly, and a finite union of its cosets preserves both properties.
+Here the least torsion-free index is exactly \(|B_p|\), attained by the
+translation lattice. For \(p=2\) the shift on \(L(2)\) is negation,
+so \(B_2\) is the signed permutation group and the least torsion-free
+index in \(\mathbb Z^n\rtimes B_2\) is \(2^n n!\).
+
+Every universal exact torsion-free index is therefore divisible by
+\(p^{r+v_p(r!)}\) for each \(p\le n+1\), hence by \(M(n)\).
+In fact the least common multiple of the orders \(|B_p|\) equals
+\(M(n)\) by Lemma~\ref{lem:rationalorder}. This argument allows different
+groups for different primes. It makes no assertion that one group has
+least torsion-free index \(M(n)\).
+
+\begin{remark}
+Normality of \(C\) alone gives no invariant choice of \(C_f\).
+On \(\mathbb Z\oplus\mathbb Z/2\mathbb Z\) the involution
+\((u,v)\mapsto(u,v+u)\) exchanges the two complements of the torsion
+subgroup, generated by \((1,0)\) and \((1,1)\). The level-three
+construction in \S\ref{sec:15.3} avoids the choice of a complement.
+\end{remark}
+
+\subsection{Sharpness for normal subgroups}\label{sec:15.7}
+
+In the hyperplane \(\sum_{i=1}^{n+1}x_i=0\) let \(\Lambda\) be the
+lattice of integral points. Permutations act faithfully for \(n\ge1\),
+as seen on the ordered differences \(e_i-e_j\). Hence
+\(\Lambda\rtimes\mathfrak S_{n+1}\) is a faithful Euclidean
+crystallographic group in dimension \(n\).
+
+For use here and below, \(\mathfrak A_5\) is nonabelian simple.
+The nonidentity types are double transpositions, three-cycles and
+five-cycles, numbering \(15,20,24\). The first two centralizers in
+\(\mathfrak S_5\) contain odd permutations, respectively one of the two
+transpositions and the transposition of the two unused letters.
+Their classes therefore stay intact in \(\mathfrak A_5\). A five-cycle
+has just its powers as centralizer, so its class splits into two of size
+\(12\). Of the sums of \(1\) and a subcollection of \(15,20,12,12\),
+only \(1\) and \(60\) divide \(60\). This proves simplicity since a
+normal subgroup is a union of classes. In particular the commutator
+subgroup is the whole group, so \(\mathfrak A_5\) is not solvable.
+
+For \(b\ge5\) any nonidentity normal subgroup of \(\mathfrak S_b\)
+contains a three-cycle. Indeed, take a nonidentity element \(x\) in it.
+If \(x\) has a cycle of length at least three, choose \(i\) on that
+cycle and \(\tau=(i\,x(i))\). Then \(x\tau x^{-1}\tau^{-1}\) is a
+three-cycle. For an involution with a fixed point use a transposition
+joining that point to a moved point. For a fixed-point-free involution
+join points from different pairs. The commutator is then a double
+transposition with a fixed point, reducing to the preceding case.
+By conjugation the normal subgroup contains all three-cycles, hence a
+copy of \(\mathfrak A_5\) on five letters. Indeed pairs of transpositions
+generate the even permutations, and a disjoint pair is a product of
+three-cycles by inserting twice a transposition joining the two supports.
+Thus \(\mathfrak S_b\) has trivial solvable radical.
+
+For \(n\ge4\) every normal polycyclic subgroup of the example consequently
+projects trivially to \(\mathfrak S_{n+1}\). Since the lattice is normal
+abelian, \(R=\Lambda\) and \([\Pi:R]=(n+1)!\), proving equality in the
+factorial bound for every \(n\ge71\). In dimension four the preimage of a point
+stabilizer \(\mathfrak S_4\) is polycyclic of index five, since
+\(\mathfrak S_4\) has a normal Klein four group with quotient
+\(\mathfrak S_3\). Every finite index of a normal polycyclic subgroup is
+divisible by \(120\), whereas \(M(4)_{2'}=45\). Thus the odd-index assertion
+cannot in general include normality.
+
+\subsection{The least index without normality}\label{sec:15.8}
+
+A polycyclic subgroup of the example in \S\ref{sec:15.7} has solvable
+image in \(\mathfrak S_{n+1}\). Its index is at least the index of the
+image, by the surjection on coset spaces. We recall Dixon's estimate
+\cite[Theorem~3]{Dixon}, including the proof to specify the constant.
+
+\begin{lemma}\label{lem:permutationorder}
+Every solvable subgroup of \(\mathfrak S_b\), \(b\ge1\), has order at
+most \(24^{(b-1)/3}\).
+\end{lemma}
+\begin{proof}
+Induct from \(b=1\). For an intransitive group multiply the bounds on
+its orbits, since the restrictions together are faithful. For a transitive
+imprimitive group on \(l\) blocks of size \(j\), \(l,j>1\), bound the
+image on blocks and the restrictions of its kernel to the individual
+blocks. This gives the assertion because
+\((l-1)+l(j-1)=b-1\).
+
+In the primitive case let \(N\) be a minimal nontrivial normal subgroup.
+It is abelian since its derived subgroup is characteristic and proper by
+solvability. For a prime \(p\) dividing \(|N|\) the elements killed by
+\(p\) form a nontrivial characteristic subgroup, hence all of \(N\).
+Its orbits form an invariant partition. By primitivity and faithfulness
+\(N\) is transitive, and a point stabilizer in \(N\) fixes all points
+by commutativity. Thus \(N\) is regular and \(b=p^a\). The full point
+stabilizer acts faithfully on \(N\) by conjugation, since a permutation
+centralizing \(N\) and fixing one point fixes every point. The group
+order is therefore at most \(b|\mathrm{GL}_a(\mathbb F_p)|\).
+For prime powers below \(16\) the ordered basis count gives
+\[
+\begin{array}{c|rrrrrrrrr}
+ b&2&3&4&5&7&8&9&11&13\\ \hline
+ b|\mathrm{GL}_a(\mathbb F_p)|&2&6&24&20&42&1344&432&110&156
+\end{array}
+\]
+and each entry in the second row has cube at most \(24^{b-1}\).
+
+For \(b\ge16\), \(b|\mathrm{GL}_a(\mathbb F_p)|\le b^{1+\log_2 b}\).
+With \(t=\log_2 b\ge4\) we have \(t(t+1)\le3(2^t-1)/2\).
+The right side minus the left side and its first derivative are positive
+at \(4\), and its second derivative is positive thereafter, using
+\(\log 2>1/2\). Since \(2^{9/2}<24\), this proves the estimate.
+\end{proof}
+
+Applying Lemma~\ref{lem:permutationorder} with \(b=n+1\) gives the two
+lower bounds in \eqref{eq:15.5} since \(24<4^3\).
+For the upper bounds we have \(f(n)\le M(n)_{2'}\) by the Sylow
+construction and \(f(n)\le(n+1)!\) for \(n\ge71\) by \eqref{eq:15.3}.
+For each odd prime \(p\le n+1\), summing a geometric series in
+\eqref{eq:15.1} and using \(v_p(n!)\ge n/p-1\) gives
+\[
+ b_p(n)-v_p(n!)\le \frac{np}{(p-1)^2}-\frac np+1
+              \le 1+\frac{2n}{(p-1)^2}.
+\]
+For integers \(s\ge1\), \(\prod_{p\le s}p\le4^{s-1}\).
+Induct from \(s=1\). For \(s=2k\) the primes in \((k,2k]\) divide
+\(\binom{2k}{k}\le4^k\) in product. For \(s=2k+1\) the primes in
+\((k+1,2k+1]\) divide \(\binom{2k+1}{k}\le4^k\) in product, using
+the two equal central terms. This proves the induction. Also
+\[
+ \sum_{j=2}^\infty\frac{\log(j+1)}{j^2}
+ \le\int_1^\infty\frac{\log(x+1)}{x^2}\,dx=2\log 2
+\]
+by monotonicity and integration by parts. Summing the valuation bounds
+with weights \(\log p\) and dropping the nonpositive contribution from
+\(2\) gives
+\[
+ \log\bigl(M(n)_{2'}/n!\bigr)\le n\log 4+4n\log 2=n\log 64.
+\]
+Thus \eqref{eq:15.5} holds and \(\log f(n)=n\log n+O(n)\) by integral
+comparison for \(\log(n!)\). The bounds leave the exact unrestricted
+maximum undetermined. We also make no claim that \(71\) is the least
+threshold for the factorial estimate on the radical.
+
+\subsection{Actions with a finite kernel}\label{sec:15.9}
+
+For an abstract crystallographic action the kernel is finite by properness.
+By \eqref{eq:15.6} applied to the faithful image it contains every finite
+normal subgroup. Its size cannot be bounded in terms of dimension.
+For fixed \(n\ge0\) and \(k\ge1\), let
+\[
+ \widetilde\Pi_k=\mathbb Z^n\times\mathfrak A_5^k
+\]
+act by translations through the first factor. The quotient is compact,
+and each of the finitely many translations returning a compact set has
+just \(60^k\) lifts. Thus the action is proper.
+
+Each projection of a polycyclic subgroup to a simple factor is solvable,
+hence proper. A proper subgroup of \(\mathfrak A_5\) has index at least
+five, since its coset action is faithful by simplicity and \(4!<60\).
+The joint image has order at most \(12^k\), so the index is at least
+\(5^k\). Equality holds for \(\mathbb Z^n\times\mathfrak A_4^k\),
+since \(\mathfrak A_4\) has a normal Klein four group with cyclic quotient.
+With normality required, all projections are trivial and the minimum
+is \(60^k\), attained by the translations. The same minimum holds for
+torsion-free and for poly-\(\mathbb Z\) subgroups by the free coset
+action of \(\mathfrak A_5^k\). Thus even with a fixed translation image
+the quantitative conclusions do not extend to arbitrary finite kernels.
+
 \section*{Formalization}
-The companion archive \texttt{Auslander-lean4-stage1-v110.tar.gz} contains 121 Lean~4
-theorems in 14 subject modules. They cover finite permutations and descent at block
-boundaries, tensor allocation, Clifford and Hessian identities, and selected finite weight
-and orbit calculations. The main theorem, the dimension theorem, the logarithm lemma
-and the weight condition remain outside this formalization, as do the geometric and
-topological arguments in Chapters~1--3, 6--11 and 13--14. The finite checks in
-\texttt{verify.py} are independent of the Lean proofs.
+The archived Stage-1 Lean~4 companion \texttt{Auslander-lean4-stage1-v110.tar.gz}
+covers the earlier v1.1.0 finite algebraic core. Its 121 theorems in 14 subject
+modules cover finite permutations and descent at block boundaries, tensor
+allocation, Clifford and Hessian identities, and selected finite weight
+and orbit calculations. It does not formalize the new quantitative index
+results in Chapter~\ref{ch:15}. The main theorem, the dimension theorem,
+the logarithm lemma and the weight condition remain outside this
+formalization, as do the geometric and topological arguments in
+Chapters~1--3, 6--11 and 13--14.
+
+\section*{Verification}
+The finite checks in \texttt{verify.py} are independent of the Lean proofs.
+They include the algebraic identities, inequalities and finite models
+for the earlier chapters. For Chapter~\ref{ch:15} they also test prime
+valuations, character orbits, congruence kernels, transfer and finite
+lifts. In dimensions through \(128\) they compare \(M(n)\) with the least
+common multiple of the witness orders from \S\ref{sec:15.6}. No proof
+of a general bound depends on those computations.
 
 \clearpage
 \pdfbookmark[1]{Author Contributions and Disclosure}{contributions}
@@ -5296,6 +6020,50 @@ G.~Tomanov,
 G.~Tomanov,
 \href{https://doi.org/10.1134/S008154381601017X}{Properly discontinuous group actions on affine homogeneous spaces},
 \emph{Proc. Steklov Inst. Math.} \textbf{292} (2016), 260--271.
+
+\bibitem{Apostol}
+T.~M.~Apostol,
+\emph{\href{https://doi.org/10.1007/978-1-4757-5579-4}{Introduction to Analytic Number Theory}},
+Undergraduate Texts in Mathematics, Springer, New York, 1976.
+
+\bibitem{Collins}
+M.~J.~Collins,
+\href{https://doi.org/10.1515/JGT.2007.032}{On Jordan's theorem for complex linear groups},
+\emph{J. Group Theory} \textbf{10} (2007), 411--423.
+
+\bibitem{Dixon}
+J.~D.~Dixon,
+\href{https://doi.org/10.1017/S1446788700004353}{The Fitting subgroup of a linear solvable group},
+\emph{J. Austral. Math. Soc.} \textbf{7} (1967), 417--424.
+
+\bibitem{Feit}
+W.~Feit,
+\href{https://doi.org/10.1090/S0002-9939-97-03801-X}{Finite linear groups and theorems of Minkowski and Schur},
+\emph{Proc. Amer. Math. Soc.} \textbf{125} (1997), 1259--1262.
+
+\bibitem{Friedland}
+S.~Friedland,
+\href{https://doi.org/10.1090/S0002-9939-97-04283-4}{The maximal orders of finite subgroups in \(\mathrm{GL}_n(\mathbb Q)\)},
+\emph{Proc. Amer. Math. Soc.} \textbf{125} (1997), 3519--3526.
+
+\bibitem{Jordan}
+C.~Jordan,
+M\'emoire sur les \'equations diff\'erentielles lin\'eaires \`a int\'egrale alg\'ebrique,
+\emph{J. Reine Angew. Math.} \textbf{84} (1878), 89--215.
+
+\bibitem{Minkowski}
+H.~Minkowski,
+\href{https://doi.org/10.1515/crll.1887.101.196}{Zur Theorie der positiven quadratischen Formen},
+\emph{J. Reine Angew. Math.} \textbf{101} (1887), 196--202.
+
+\bibitem{Schur}
+I.~Schur, \"Uber eine Klasse von endlichen Gruppen linearer Substitutionen,
+\emph{Sitzungsber. K\"onigl. Preuss. Akad. Wiss. Berlin} (1905), 77--91.
+
+\bibitem{Weisfeiler}
+B.~Weisfeiler,
+\href{https://doi.org/10.1073/pnas.81.16.5278}{Post-classification version of Jordan's theorem on finite linear groups},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{81} (1984), 5278--5279.
 
 \end{thebibliography}
 \end{document}

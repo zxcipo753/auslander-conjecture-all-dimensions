@@ -3,7 +3,7 @@
   "publication_type": "preprint",
   "title": "The Auslander Conjecture in All Dimensions via Semisimple Projection Dimension Bounds",
   "publication_date": "2026-12-30",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "access_right": "open",
   "license": "cc-by-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Every affine crystallographic group on ℝⁿ is virtually solvable, and in fact virtually polycyclic, for every n ≥ 1. We deduce this from a strict dimension bound for classifying spaces of discrete semisimple projections. The bound requires no cocompactness. Let a finitely generated Zariski dense subgroup of a connected real linear algebraic group act properly discontinuously on a d-dimensional homogeneous space of the unipotent radical with Levi-invariant stabilizer. Suppose its projection to the product of the adjoint simple factors is discrete and faithful and at least one factor is noncompact. After passage to finite index, we select jointly faithful discrete projections to disjoint subproducts. Their images admit classifying spaces whose dimensions sum to at most d − 1. In the crystallographic case, the nonzero top homology of the reduced compact quotient rules out such a noncompact factor. The Stage-1 Lean 4 companion archive Auslander-lean4-stage1-v110.tar.gz proves 121 finite combinatorial, tensor, Clifford, weight, and orbit results across 14 subject modules, while the main Auslander conjecture, the dimension theorem, and the analytic and topological proofs remain outside the formalization.",
+  "description": "Every affine crystallographic group on ℝⁿ is virtually solvable, and in fact virtually polycyclic, for every n ≥ 1. We deduce this from a strict dimension bound for classifying spaces of discrete semisimple projections. The bound requires no cocompactness. Let a finitely generated Zariski dense subgroup of a connected real linear algebraic group act properly discontinuously on a d-dimensional homogeneous space of the unipotent radical with Levi-invariant stabilizer. Suppose its projection to the product of the adjoint simple factors is discrete and faithful and at least one factor is noncompact. After passage to finite index, we select jointly faithful discrete projections to disjoint subproducts. Their images admit classifying spaces whose dimensions sum to at most d − 1. In the crystallographic case, the nonzero top homology of the reduced compact quotient rules out such a noncompact factor. For faithful crystallographic actions the characteristic solvable radical is polycyclic and its index divides Minkowski’s integer M(n). In every dimension n ≥ 71 the sharp upper bound for the least normal polycyclic index is (n + 1)!. For each specified prime p a polycyclic subgroup has index dividing the prime-to-p part of M(n), giving odd index for p = 2. A normal poly-ℤ subgroup has index dividing the order of GLₙ(𝔽₃). For n ≥ 1 the exact indices realized by a torsion-free subgroup in every such group are precisely the positive multiples of M(n). The same holds for poly-ℤ subgroups without requiring normality. In dimension zero only index one occurs. The archived Stage-1 Lean 4 companion Auslander-lean4-stage1-v110.tar.gz covers the earlier v1.1.0 finite algebraic core, with 121 theorems in 14 subject modules. It does not formalize the new quantitative index results in Chapter 15, the main Auslander theorem, the dimension theorem or the analytic and topological arguments.",
   "contributors": [
     {
       "name": "Peng, Qian",

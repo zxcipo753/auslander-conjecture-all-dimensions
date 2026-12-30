@@ -6315,3 +6315,720 @@ if __name__ == "__main__":
     unified_weight_checks()
     reversal_and_interval_checks()
     print("These exact checks do not certify the geometric arguments.")
+
+
+# Quantitative Bieberbach--Auslander bounds (Chapter 15).
+# These finite tests include auxiliary examples of congruence kernels,
+# integral representations, transfer and nonsplit extensions.
+from collections import deque
+from itertools import permutations
+from math import factorial, gcd, isqrt, lcm, prod
+
+
+def primes_through(upper):
+    return [p for p in range(2, upper + 1)
+            if all(p % i for i in range(2, isqrt(p) + 1))]
+
+
+def valuation(x, p):
+    assert x > 0 and p >= 2
+    if p == 2:
+        return (x & -x).bit_length() - 1
+    result = 0
+    while x % p == 0:
+        result += 1
+        x //= p
+    return result
+
+
+def exponent(n, p):
+    """Floor-sum form, independent of the factorial calculation."""
+    total = 0
+    divisor = p - 1
+    while divisor <= n:
+        total += n // divisor
+        divisor *= p
+    return total
+
+
+def minkowski(n):
+    return prod(p ** exponent(n, p) for p in primes_through(n + 1))
+
+
+def gl(n, q):
+    """Ordered bases."""
+    return prod(q**n - q**i for i in range(n))
+
+
+def odd_part(t):
+    return t // 2 ** valuation(t, 2)
+
+
+def gl3(d):
+    return 3 ** (d * (d - 1) // 2) * prod(3 ** i - 1 for i in range(1, d + 1))
+
+
+def check_bounds():
+    m = [minkowski(n) for n in range(97)]
+    j = [gl3(n) for n in range(33)]
+    odd = list(map(odd_part, m))
+    assert odd[:10] == [1, 1, 3, 3, 45, 45, 2835, 2835, 42525, 42525]
+    assert j[:5] == [1, 2, 48, 11232, 24261120]
+    for n in range(len(m)):
+        for p in primes_through(n + 1):
+            k = n // (p - 1)
+            assert exponent(n, p) == valuation(p ** k * factorial(k), p)
+        assert prod(primes_through(n + 1)) <= 4 ** n
+        assert factorial(n + 1) <= 4 ** n * odd[n]
+        assert odd[n] <= 64 ** n * factorial(n)
+        assert m[n] % factorial(n + 1) == 0
+        if n:
+            assert m[n] % m[n - 1] == 0
+        for a in range(n + 1):
+            assert m[n] % (m[a] * m[n - a]) == 0
+        if n < len(j):
+            assert j[n] == prod(3 ** n - 3 ** i for i in range(n))
+            for a in range(n + 1):
+                assert j[n] % (j[a] * j[n - a]) == 0
+    print("PASS  valuation identities, bounds and rank splits through n=96, GL orders through 32")
+    print("      Odd part of M(n) for n=0..12:", odd[:13])
+
+
+def check_trace():
+    # All possible multisets of nontrivial cyclotomic blocks up to dimension 60.
+    # The unused dimension consists of trivial eigenvalues.
+    limit = 60
+    for p in primes_through(limit + 1):
+        dims = [set() for _ in range(limit + 1)]
+        dims[0].add(0)
+        size = p - 1
+        while size <= limit:
+            for d in range(size, limit + 1):
+                dims[d].update(t + int(size == p - 1) for t in dims[d - size])
+            size *= p
+        losses = set()
+        for d, neg_trace in enumerate(dims):
+            losses.update(d + t for t in neg_trace)
+            assert losses == set(range(0, (d // (p - 1) + 1) * p, p))
+
+    # Wreath products C_p wr C_p on p copies of the augmentation module.
+    # An element consists of p rotations followed by the cyclic block shift.
+    for p in (2, 3, 5):
+        d = p * (p - 1)
+        counts = Counter()
+        for rotations in product(range(p), repeat=p):
+            counts[d - p * sum(x != 0 for x in rotations)] += 1
+            counts[0] += p - 1
+        order = sum(counts.values())
+        assert order == p ** (p + 1) == p ** exponent(d, p)
+        for t in range(p + 1):
+            assert sum(mult * chi ** t for chi, mult in counts.items()) % order == 0
+        cert = {chi: prod(chi - d + i * p for i in range(1, p + 1))
+                for chi in counts}
+        assert counts[d] == 1 and cert[d] == p ** p * factorial(p)
+        assert all(cert[chi] == 0 for chi in counts if chi != d)
+        assert cert[d] % order == 0
+    print("PASS  trace losses through d=60 and equality in the Sylow valuation for p=2,3,5")
+
+
+# Permutations act on the left.
+PERM_ID_5 = tuple(range(5))
+
+
+def compose(g, h):
+    return tuple(g[x] for x in h)
+
+
+def inverse(g):
+    return tuple(g.index(i) for i in PERM_ID_5)
+
+
+def generated(gens):
+    group = {PERM_ID_5}
+    waiting = [PERM_ID_5]
+    while waiting:
+        x = waiting.pop()
+        for g in gens:
+            y = compose(x, g)
+            if y not in group:
+                group.add(y)
+                waiting.append(y)
+    return frozenset(group)
+
+
+def derived(group):
+    commutators = {compose(compose(g, h), inverse(compose(h, g)))
+                   for g in group for h in group}
+    return generated(commutators)
+
+
+def solvable(group):
+    while len(group) > 1:
+        next_group = derived(group)
+        if group == next_group:
+            return False
+        group = next_group
+    return True
+
+
+def conjugate(g, h):
+    return compose(compose(g, h), inverse(g))
+
+
+def check_supplements():
+    s5 = frozenset(permutations(PERM_ID_5))
+    a5 = frozenset(g for g in s5
+                   if sum(g[i] > g[j] for j in PERM_ID_5 for i in range(j)) % 2 == 0)
+    assert len(a5) == 60 and derived(a5) == a5
+    classes = {frozenset(conjugate(g, x) for g in a5) for x in a5}
+    assert sorted(map(len, classes)) == [1, 12, 12, 15, 20]
+
+    # Exhaust all subgroups by adjoining one generator to each discovered group.
+    trivial = frozenset([PERM_ID_5])
+    todo = deque([(trivial, ())])
+    seen = {trivial}
+    while todo:
+        subgroup, gens = todo.popleft()
+        if subgroup == a5:
+            continue
+        for x in a5 - subgroup:
+            enlarged = generated(gens + (x,))
+            if enlarged not in seen:
+                seen.add(enlarged)
+                todo.append((enlarged, gens + (x,)))
+    assert len(seen) == 59
+    assert max(len(group) for group in seen if solvable(group)) == 12
+    for p, normalizer_index in ((2, 5), (3, 10), (5, 6)):
+        count = 0
+        for sylow in seen:
+            if len(sylow) != p ** valuation(60, p):
+                continue
+            count += 1
+            normalizer = frozenset(g for g in s5
+                                   if all(conjugate(g, x) in sylow for x in sylow))
+            assert {compose(g, h) for g in a5 for h in normalizer} == s5
+            assert sylow <= normalizer and solvable(normalizer)
+            assert len(normalizer) * normalizer_index == len(s5)
+            assert normalizer_index * len(a5 & normalizer) == 60
+            assert normalizer_index % p != 0
+        assert count == {2: 5, 3: 10, 5: 6}[p]
+    assert {g for g in s5 if all(conjugate(g, x) == x for x in a5)} == {PERM_ID_5}
+    print("PASS  59 subgroups of A5, largest solvable order 12, all Sylow normalizers in S5")
+
+
+# Exact 2 by 2 matrix operations, in row-major order.
+UNIT_2 = (1, 0, 0, 1)
+HYPERBOLIC = (2, 1, 1, 1)
+QUARTER_TURN = (0, -1, 1, 0)
+
+
+def multiply(x, y):
+    a, b, c, d = x
+    e, f, g, h = y
+    return (a*e + b*g, a*f + b*h, c*e + d*g, c*f + d*h)
+
+
+def power(x, e):
+    if e < 0:
+        a, b, c, d = x
+        assert a*d - b*c == 1
+        return power((d, -b, -c, a), -e)
+    out = UNIT_2
+    for _ in range(e):
+        out = multiply(out, x)
+    return out
+
+
+def eprod(x, y):
+    j, i = x
+    k, l = y
+    return (j + (-1)**i * k, (i + l) % 4)
+
+
+def einv(x):
+    j, i = x
+    return (-(-1)**i * j, (-i) % 4)
+
+
+def carrier(x):
+    j, i = x
+    return multiply(power(HYPERBOLIC, j), power(QUARTER_TURN, i))
+
+
+def transfer(x, w):
+    # Section of E/A, where A consists of the elements with even second entry.
+    section = ((0, 0), (w, 1))
+    total = 0
+    for index in range(2):
+        target = section[(x[1] + index) % 2]
+        u = eprod(eprod(x, section[index]), einv(target))
+        assert u[1] % 2 == 0
+        total += u[0]
+    return Fraction(total, 2)
+
+
+def check_two_actions():
+    assert power(QUARTER_TURN, 2) == (-1, 0, 0, -1)
+    assert multiply(multiply(QUARTER_TURN, HYPERBOLIC), power(QUARTER_TURN, -1)) == power(HYPERBOLIC, -1)
+    sample = list(product(range(-4, 5), range(4)))
+    for w in (-3, 0, 2):
+        kernel = {x for x in sample if x[1] % 2 == 0 and transfer(x, w) == 0}
+        assert kernel == {(0, 0), (0, 2)}
+        assert len({carrier(x) for x in kernel}) == 2
+        for x, y in product(sample, repeat=2):
+            xy = eprod(x, y)
+            assert transfer(xy, w) == transfer(x, w) + (-1)**x[1] * transfer(y, w)
+            assert carrier(xy) == multiply(carrier(x), carrier(y))
+            if x[1] % 2:
+                assert eprod(x, x) == (0, 2)
+    residues = set()
+    for x in sample:
+        pair = tuple(a % 3 for a in carrier(x)), (-1)**x[1]
+        residues.add(pair)
+        assert (pair == (UNIT_2, 1)) == (x[1] % 2 == 0 and (x[0] + x[1]) % 4 == 0)
+    assert len(residues) == 8 and gl3(3) % 8 == 0
+    print("PASS  crossed homomorphism for three sections, nonsplit reflection, both finite actions")
+
+
+def check_congruence():
+    for z in product(range(3), repeat=4):
+        if not any(z):
+            continue
+        for h in range(1, 5):
+            g = tuple(i + 3**h * a for i, a in zip(UNIT_2, z))
+            for ell in (2, 3, 5, 7):
+                modulus = 3 ** (h + 1 + int(ell == 3))
+                diff = tuple((a - i) % modulus for a, i in zip(power(g, ell), UNIT_2))
+                assert diff == tuple(ell * 3**h * a % modulus for a in z)
+                assert any(diff)
+    print("PASS  level-three leading terms, all 80 nonzero 2 by 2 residues")
+
+
+def check_companion():
+    # P(z)=z^4-z^3-z^2-z+1.  det(zI-h) and z^2(u^2-u-3), u=z+1/z,
+    # agree at five integers, which determines these degree-four polynomials.
+    h = ((0, 0, 0, -1), (1, 0, 0, 1), (0, 1, 0, 1), (0, 0, 1, 1))
+    for z in (-2, -1, 1, 2, 3):
+        det = 0
+        for perm in permutations(range(4)):
+            inv = sum(perm[i] > perm[j] for j in range(4) for i in range(j))
+            det += (-1)**inv * prod(z * (i == j) - h[i][j] for i, j in enumerate(perm))
+        u = z + Fraction(1, z)
+        assert det == z**4 - z**3 - z**2 - z + 1 == z*z * (u*u - u - 3)
+    # The two conjugate roots are respectively in (-2,-1) and (2,3).
+    assert [u*u-u-3 for u in (-2, -1, 2, 3)] == [3, -1, -1, 3]
+    assert isqrt(13)**2 != 13
+    print("PASS  companion polynomial, reciprocal substitution and conjugate root intervals")
+
+
+def check_twists():
+    # For the irrational shear, pairs encode coefficients of 1 and sqrt(2).
+    # Store twice the vertical shift to avoid rational denominators.
+    def vertical(a, b):
+        return (a*a + 2*b*b + 2*b, 2*a*b)
+
+    for a, b, c, d in product(range(-3, 4), repeat=4):
+        x, y = vertical(a, b), vertical(c, d)
+        assert vertical(a+c, b+d) == (x[0]+y[0]+2*(a*c+2*b*d), x[1]+y[1]+2*(a*d+b*c))
+
+    # Heisenberg exponential coordinates with twice the central coordinate.
+    def times(x, y):
+        a, b, c = x
+        u, v, w = y
+        return (a+u, b+v, c+w+a*v-b*u)
+
+    def twist(matrix, x):
+        a, b, c, d = matrix
+        u, v, w = x
+        return (a*u+b*v, c*u+d*v, (a*d-b*c)*w + 3*u - 2*v)
+
+    points = list(product(range(-1, 2), repeat=3))
+    for x, y in product(points, repeat=2):
+        inner = times(times(x, y), tuple(-i for i in x))
+        assert inner[:2] == y[:2]
+        if y[:2] == (0, 0):
+            assert inner == y
+        for matrix in (QUARTER_TURN, HYPERBOLIC, (0, 1, 1, 0)):
+            assert twist(matrix, times(x, y)) == times(twist(matrix, x), twist(matrix, y))
+
+    # Finite-supplement averaging for a nontrivial action on a rational line.
+    section = (0, 2, -5, 7)
+
+    def defect(x, y):
+        return section[x] + (-1)**x * section[y] - section[(x+y) % 4]
+
+    u = [Fraction(sum(defect(x, y) for y in range(4)), 4) for x in range(4)]
+    for x, y in product(range(4), repeat=2):
+        assert defect(x, y) == u[x] + (-1)**x * u[y] - u[(x+y) % 4]
+    print("PASS  irrational shear, nonabelian central twists and finite-supplement averaging")
+
+
+def check_orders():
+    assert [minkowski(n) for n in range(11)] == [
+        1, 2, 24, 48, 5760, 11520, 2903040, 5806080, 1393459200,
+        2786918400, 367873228800,
+    ]
+    for n in range(129):
+        bound = minkowski(n)
+        assert bound % factorial(n + 1) == 0
+        for p in primes_through(n + 1):
+            r = n // (p - 1)
+            wreath_order = (p**r) * factorial(r)
+            assert valuation(wreath_order, p) == exponent(n, p)
+            assert bound % wreath_order == 0
+            assert r * (p - 1) <= n < (r + 1) * (p - 1)
+    print("PASS  Floor sums, finite wreath examples and factorial lower example up to n=128")
+
+    for n in range(33):
+        reduced_gcd = 0
+        for q in primes_through(131)[1:]:
+            order = gl(n, q)
+            assert order == q ** (n * (n - 1) // 2) * prod(q**i - 1 for i in range(1, n + 1))
+            reduced_gcd = gcd(reduced_gcd, order)
+        assert reduced_gcd == (1 << (n // 2)) * minkowski(n)
+    print("PASS  Odd reduction gcd and the extra factor at 2 for n=0..32, odd primes to 131")
+
+    candidates = primes_through(2000)[1:]
+    for p in primes_through(137)[1:]:
+        q = next(q for q in candidates if q != p
+                 and pow(q, p - 1, p * p) != 1
+                 and all(pow(q, (p - 1) // l, p) != 1
+                         for l in primes_through(p - 1) if (p - 1) % l == 0))
+        val = 0
+        for n in range(1, 141):
+            val += valuation(q**n - 1, p)
+            assert val == exponent(n, p)
+    print("PASS  Odd-prime primitive-root reductions for p<=137, n<=140")
+
+
+def orbit_allowance(d, m):
+    if d == 1:
+        return valuation(factorial(2 * m), 2)
+    floor_log = d.bit_length() - 1
+    return ((2 + floor_log) * (m - 1) + 1
+            + 2 * valuation(d, 2) + valuation(factorial(m), 2))
+
+
+def check_orbits():
+    for d in range(2, 33):
+        s = d.bit_length() - 1
+        for f in range(1, d + 1):
+            for q in (3, 11, 19, 43):
+                Q = q**f
+                val = 0
+                for m in range(1, 26):
+                    if m > 1:
+                        val += valuation(Q**m - 1, 2)
+                    if m <= 4 and f <= 4:
+                        assert val == valuation(gl(m, Q) // (Q - 1), 2)
+                    assert val <= (2 + s) * (m - 1) + valuation(factorial(m), 2)
+                    assert val + 1 + 2 * valuation(d, 2) <= exponent(d * m, 2)
+    print("PASS  Projective factors for all 1<=f<=d<=32 with d>=2, m<=25, four primes")
+
+    # Unbounded multiplicities up to the rank cap, with the t! term paid
+    # exactly once per type. Record the worst sum over all multisets.
+    cap = 96
+    best = [0] + [None] * cap
+    for d in range(1, cap + 1):
+        for m in range(1, cap // d + 1):
+            width = d * m
+            cost = orbit_allowance(d, m)
+            assert cost <= exponent(width, 2)
+            new = best.copy()
+            for used, old in enumerate(best):
+                if old is None:
+                    continue
+                for count in range(1, (cap - used) // width + 1):
+                    total = used + count * width
+                    proposed = old + count * cost + valuation(factorial(count), 2)
+                    if new[total] is None or new[total] < proposed:
+                        new[total] = proposed
+            best = new
+    assert best == [exponent(n, 2) for n in range(cap + 1)]
+    print("PASS  Worst cost over all multisets of character-orbit types through total rank 96")
+
+    for m in range(1, 6):
+        traces = Counter(sum(sign[i] for i in range(m) if sigma[i] == i)
+                         for sigma in permutations(range(m))
+                         for sign in product((-1, 1), repeat=m))
+        size = sum(traces.values())
+        assert size == 2**m * factorial(m)
+        assert all(sum(count * t**k for t, count in traces.items()) % size == 0
+                   for k in range(2 * m + 1))
+        trace_sum = sum(count * prod(t - j for j in range(-m, m))
+                        for t, count in traces.items())
+        assert trace_sum == factorial(2 * m) and trace_sum % size == 0
+        assert valuation(size, 2) == valuation(trace_sum, 2)
+    print("PASS  Trace average on all signed permutations in dimensions 1..5")
+
+
+def heisenberg(x, y):
+    a, b, c = x
+    d, e, f = y
+    return a + d, b + e, c + f + a * e
+
+
+def check_transfer():
+    # E is the integral Heisenberg group. B0 has all entries divisible
+    # by k, B1 is its central line. E/B1 need not be abelian.
+    for k in (2, 3, 4):
+        reps = list(product(range(k), repeat=3))
+        index = k**3
+        for x in product(range(-2, 3), repeat=3):
+            totals = [0, 0]
+            perm = set()
+            for t in reps:
+                y = heisenberg(x, t)
+                nxt = tuple(u % k for u in y)
+                perm.add(nxt)
+                z = (y[0] - nxt[0], y[1] - nxt[1], 0)
+                assert all(w % k == 0 for w in z)
+                assert (y[2] - heisenberg(nxt, z)[2]) % k == 0
+                for j in (0, 1):
+                    totals[j] += z[j]
+            assert len(perm) == index
+            power = (0, 0, 0)
+            for _ in reps:
+                power = heisenberg(x, power)
+            assert all(v % k == 0 for v in power)
+            assert tuple(totals) == power[:2]
+            assert tuple(Fraction(t, index) for t in totals) == x[:2]
+        for z in range(-12, 13):
+            assert sum(z + j - ((z + j) % k) for j in range(k)) == k * z
+    print("PASS  Central transfer with noncommuting Heisenberg lifts, k=2,3,4")
+
+
+def check_lift():
+    # Q=S3 permutes coordinates of a three-torus. Write phases additively.
+    # The raw sections have denominators unrelated to |Q|.
+    group = list(permutations(range(3)))
+    a = len(group)
+    e = group[0]
+    zero = (Fraction(0),) * 3
+
+    def multiply(x, y):
+        return tuple(x[i] for i in y)
+
+    def action(x, v):
+        return tuple(v[x.index(i)] for i in range(3))
+
+    def plus(*terms):
+        return tuple(sum(column) % 1 for column in zip(*terms))
+
+    def minus(v):
+        return tuple(-i for i in v)
+
+    def defect(section, x, y):
+        return plus(section[x], action(x, section[y]), minus(section[multiply(x, y)]))
+
+    raw = {x: tuple(Fraction(j * (i + j + 2), p) % 1
+                    for i, p in enumerate((7, 11, 13)))
+           for j, x in enumerate(group)}
+    assert raw[e] == zero
+    c = {(x, y): defect(raw, x, y) for x, y in product(group, repeat=2)}
+    assert any((a * w) % 1 != 0 for row in c.values() for w in row)
+    for x, y, z in product(group, repeat=3):
+        assert plus(c[x, y], c[multiply(x, y), z]) == plus(
+            action(x, c[y, z]), c[x, multiply(y, z)])
+    b = {x: plus(*(c[x, y] for y in group)) for x in group}
+    modified = {x: plus(raw[x], tuple(-w / a for w in b[x])) for x in group}
+    for x, y in product(group, repeat=2):
+        assert all((a * w) % 1 == 0 for w in defect(modified, x, y))
+    print("PASS  Twisted cocycle normalization for S3 permuting three circle factors")
+
+
+def mmul(a, b):
+    cols = list(zip(*b))
+    return tuple(tuple(sum(x * y for x, y in zip(row, col)) for col in cols)
+                 for row in a)
+
+
+def identity_matrix(n):
+    return tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
+
+
+def negate(a):
+    return tuple(tuple(-x for x in row) for row in a)
+
+
+def kron(a, b):
+    return tuple(tuple(x * y for x in row_a for y in row_b)
+                 for row_a in a for row_b in b)
+
+
+def reduce_matrix(a, p):
+    return tuple(tuple(x % p for x in row) for row in a)
+
+
+def check_matrix_models():
+    one = identity_matrix(2)
+    w = ((0, 1), (-1, 0))
+    assert mmul(w, w) == negate(one)
+    for t in (Fraction(1, 3), Fraction(2), Fraction(-7, 5)):
+        lift = mmul(((t, 0), (0, 1 / t)), w)
+        assert mmul(lift, lift) == negate(one)
+    g = ((0, 2), (1, 0))
+    assert mmul(g, g) == ((2, 0), (0, 2))
+
+    # Two copies of a real quadratic weight with multiplicity two.
+    # A=<B tensor I>, C=<A,-I>. Signed permutations on the second
+    # factor, and D swapping the two conjugate eigenspaces on the first.
+    B = ((2, 1), (1, 1))
+    D = ((1, 0), (-1, -1))
+    assert mmul(D, D) == one and mmul(mmul(D, B), mmul(D, B)) == one
+    signed = {tuple(tuple(sign[i] * int(j == sigma[i]) for j in range(2))
+                    for i in range(2))
+              for sign in product((-1, 1), repeat=2)
+              for sigma in permutations(range(2))}
+    assert len(signed) == 8
+    for p in (3, 5, 7, 11, 13, 17, 19):
+        powers = set()
+        x = one
+        while x not in powers:
+            powers.add(x)
+            x = reduce_matrix(mmul(x, B), p)
+        assert x == one
+        scalars = powers | {reduce_matrix(negate(y), p) for y in powers}
+        image = {reduce_matrix(kron(mmul(x, y), z), p)
+                 for x in powers for y in (one, D) for z in signed}
+        assert len(image) == 8 * len(scalars)
+        assert len(image) % 16 == 0 and minkowski(4) % 16 == 0
+        assert gl(4, p) % len(image) == 0
+    print("PASS  Nonsplit lift, rationality obstruction and a quadratic two-weight image")
+
+    def shear(s, t):
+        return ((1, 0, s), (s, 1, t + s * s * Fraction(1, 2)), (0, 0, 1))
+
+    for s, t, u, v in product((-2, 0, 1, Fraction(1, 3)), repeat=4):
+        assert mmul(shear(s, t), shear(u, v)) == shear(s + u, t + v)
+    # Pell approximants giving distinct nonzero shear parameters near 0.
+    a, b = 1, 0
+    for _ in range(20):
+        a, b = a + 2 * b, a + b
+        assert abs(a * a - 2 * b * b) == 1
+    assert a > 10**7  # |a-b sqrt(2)| = 1/(a+b sqrt(2))
+    print("PASS  Unipotent shear product and integer Pell witnesses")
+
+
+def check_lower_examples():
+    # Coordinates e_i-e_(p-1), 0<=i<p-1, in the augmentation lattice.
+    for p in primes_through(19):
+        n = p - 1
+        cycle = tuple(tuple(int(j == i + 1) - int(j == 0) for i in range(n))
+                      for j in range(n))
+        x = identity_matrix(n)
+        for _ in range(p - 1):
+            x = mmul(x, cycle)
+            assert x != identity_matrix(n)
+        assert mmul(x, cycle) == identity_matrix(n)
+
+    cases = {}
+    for p in primes_through(15):
+        a = 1
+        while p**a < 16:
+            b = p**a
+            cases[b] = b * gl(a, p)
+            a += 1
+    assert cases == {2: 2, 3: 6, 4: 24, 5: 20, 7: 42, 8: 1344,
+                     9: 432, 11: 110, 13: 156}
+    assert all(size**3 <= 24**(b - 1) for b, size in cases.items())
+    assert 2**9 < 24**2 and 2 * 4 * 5 < 3 * (2**4 - 1)
+    # For the ineffective family, check the simple factor and the sharp
+    # subgroup by exact permutations. A normal subgroup is a union of classes.
+    def compose(g, h):
+        return tuple(g[i] for i in h)
+
+    a5 = {g for g in permutations(range(5))
+          if sum(g[i] > g[j] for i in range(5) for j in range(i + 1, 5)) % 2 == 0}
+    e = tuple(range(5))
+    inverse = {g: tuple(g.index(i) for i in range(5)) for g in a5}
+    classes = {frozenset(compose(compose(h, g), inverse[h]) for h in a5) for g in a5}
+    assert sorted(map(len, classes)) == [1, 12, 12, 15, 20]
+    possible = {1}
+    for orbit in classes:
+        if e not in orbit:
+            possible |= {i + len(orbit) for i in possible}
+    assert {i for i in possible if len(a5) % i == 0} == {1, 60}
+    a4 = {g for g in a5 if g[4] == 4}
+    klein = {g for g in a4 if compose(g, g) == e}
+    assert (len(a5), len(a4), len(klein)) == (60, 12, 4)
+    assert all(compose(g, h) in klein and compose(g, h) == compose(h, g)
+               for g, h in product(klein, repeat=2))
+    assert all(compose(compose(g, h), inverse[g]) in klein
+               for g, h in product(a4, klein))
+    assert factorial(4) < len(a5)
+    for r in range(1, 41):
+        assert len(a5)**r == 5**r * len(a4)**r
+    print("PASS  Cyclic augmentation actions, primitive solvable cases and ineffective kernels")
+
+
+def check_index_spectrum():
+    """Compare the common divisor bound with the lcm of the actual witness orders."""
+    assert (minkowski(0), gl3(0), minkowski(1), gl3(1)) == (1, 1, 2, 2)
+    assert odd_part(minkowski(4)) == 45 and factorial(5) == 120
+    for n in range(129):
+        bound = minkowski(n)
+        orders = []
+        for p in primes_through(n + 1):
+            r = n // (p - 1)
+            orders.append(p**r * factorial(r))
+        assert lcm(*orders) == bound
+        assert (orders[0] if orders else 1) == (1 << n) * factorial(n)
+        # The factorial example and the signed and cyclic block examples
+        # all supply divisors on which to test removal of a Sylow factor.
+        for size in orders + [factorial(n + 1), bound]:
+            for p in primes_through(n + 1) + [131]:
+                index = size // p**valuation(size, p)
+                prime_free = bound // p**valuation(bound, p)
+                assert prime_free % index == 0 and index % p
+        if n <= 32:
+            assert gl3(n) % bound == 0
+    print("PASS  Exact lcm of witness orders and prime-to-p divisibility through n=128")
+
+
+def check_sylow_indices():
+    """Pullback indices for the rank-four lattice with quotient S5."""
+    quotient = frozenset(permutations(PERM_ID_5))
+    generators = {
+        2: ((1, 2, 3, 0, 4), (0, 3, 2, 1, 4)),
+        3: ((1, 2, 0, 3, 4),),
+        5: ((1, 2, 3, 4, 0),),
+        7: (),
+    }
+    indices = {}
+    for p, gens in generators.items():
+        sylow = generated(gens)
+        assert sylow <= quotient and solvable(sylow)
+        assert len(sylow) == p**valuation(len(quotient), p)
+        indices[p] = len(quotient) // len(sylow)
+        prime_free = minkowski(4) // p**valuation(minkowski(4), p)
+        assert prime_free % indices[p] == 0 and indices[p] % p
+        normal = all(conjugate(g, x) in sylow for g in quotient for x in sylow)
+        assert normal == (p == 7)
+    assert indices == {2: 15, 3: 40, 5: 24, 7: 120}
+    print("PASS  Sylow pullbacks and normality in the dimension-four symmetric group example")
+
+
+def quantitative_index_checks():
+    if not __debug__:
+        raise RuntimeError("Run without Python optimization to keep the checks enabled.")
+    check_bounds()
+    check_trace()
+    check_supplements()
+    check_two_actions()
+    check_congruence()
+    check_companion()
+    check_twists()
+    check_orders()
+    check_orbits()
+    check_transfer()
+    check_lift()
+    check_matrix_models()
+    check_lower_examples()
+    check_index_spectrum()
+    check_sylow_indices()
+
+
+if __name__ == "__main__":
+    quantitative_index_checks()
+    print("All finite checks passed. The general index bounds require the proofs in Chapter 15.")
