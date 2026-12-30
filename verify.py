@@ -4069,6 +4069,7 @@ if __name__ == "__main__":
 
 
 def rank_comparison_certificates():
+    """Historical v1.0.1 sign selection and related linear algebra."""
     from itertools import permutations, combinations
     from math import factorial
     from random import Random
@@ -4141,7 +4142,7 @@ def rank_comparison_certificates():
                   "complementary log differences (763)")
             check(all(m*sum(s[:i]) >= max(map(lambda j: sum(s[:j]), range(m)))
                       for i in range(1, m)), "divergence at every proper wedge")
-    print("PASS  Finite rank signs, determinant margin, exterior symmetry and conjugation")
+    print("PASS  Historical v1.0.1: Finite rank signs, determinant margin, exterior symmetry and conjugation")
 
 
 if __name__ == "__main__":
@@ -4959,7 +4960,7 @@ def skew_index_certificates():
                            for h in range(len(U))], "skew column identity (932)")
         check(2*sum(x*x for x in V[1:]) == sum((YX[i][j]-YX[j][i])**2
               for i, j in product(range(m), repeat=2)), "skew commutator (927)")
-    print("PASS  Skew Clifford exclusion, commutator constants and generator average")
+    print("PASS  Historical v1.0.1: Skew Clifford exclusion, commutator constants and generator average")
 
 
 if __name__ == "__main__":
@@ -5281,6 +5282,7 @@ if __name__ == "__main__":
 
 
 def quantitative_skew_certificates():
+    """Historical v1.0.1 skew margin, retained for regression coverage."""
     from itertools import combinations
     from random import Random
     # Uniform arithmetic in free size m >= 2. Write kappa=6m/(12m+1).
@@ -5371,7 +5373,7 @@ def quantitative_skew_certificates():
     a, b, c, f = [Polynomial(z) for z in ("a", "b", "c", "f")]
     identity(2*((a*f)**2+(b*c)**2)-(a*f+b*c)**2-(a*f-b*c)**2,
              "two-pair surplus in the normal form proof of (960)")
-    print("PASS  Explicit 1/(6m) skew margin and nonzero degree-four Clifford columns")
+    print("PASS  Historical v1.0.1: Explicit 1/(6m) skew margin and nonzero degree-four Clifford columns")
 
 
 if __name__ == "__main__":
@@ -5523,7 +5525,49 @@ def audit_nonabelian_junction():
     # within the sufficient radius. Check the latter with both Lie actions
     # (the adjoint of a two by two diagonal sees twice the vector weight).
     check(F(101, 100)**(2*(2*2+2)) < 2, "explicit summability for a class two action")
-    print("PASS  Free cancellation and noncommuting junction in a two-step group")
+    print("PASS  General moving component, free cancellation and noncommuting junction")
+
+    # The manuscript has constant T-entry. Use scalar matrices for J_* and
+    # a fixed noncommuting T-entry in SL_2. Keep the same Heisenberg product.
+    hT = mix(F(1, 2))
+    check(combine(d, hT) != combine(hT, d), "h_T need not centralize d")
+    def junction(j):
+        s = F(1, 2**j)
+        scale = ordinary(((1+s, 0), (0, 1+s)))
+        p = combine(scale, hT)
+        L = combine(rad(s, 1-s, 2+s*s), p)
+        return L, p
+    m = q = D0 = (e, I)
+    history = []
+    for j in range(13):
+        L, p = junction(j)
+        Lp, pp = junction(j+1)
+        r = combine(q, iv(p), iv(D0))
+        U = combine(iv(r), m, iv(L))
+        history.append((q, r, p))
+        br = mix(F(1, 3+j))
+        n = rad(1+j, 2-j, 1)
+        o = combine(br, d, iv(r))
+        m = combine(n, o, m)
+        q = combine(o, q)
+        D = combine(d, D0)
+        Q = combine(p, iv(pp))
+        J = conjugate(D, Q)
+        rp = combine(q, iv(pp), iv(D))
+        check(J == Q != (e, I) and rp == combine(br, Q), "constant T implies J=Q")
+        V = combine(conjugate(iv(br), n), d, U)
+        check(V == combine(iv(br), m, iv(L)) and V[1] == D[1], "second word V'")
+        eta = combine(iv(Q), conjugate(V, combine(L, iv(Lp))))
+        Up = combine(iv(rp), m, iv(Lp))
+        check(eta[1] == I and combine(eta, V) == Up and combine(V, eta) != Up,
+              "constant-T error multiplies on the left")
+        power = (e, I)
+        for qi, ri, pi in reversed(history):
+            power = combine(power, d)
+            check(combine(q, iv(qi)) == combine(rp, pp, iv(pi), power, iv(ri)),
+                  "ordinary product on every nonempty interval")
+        D0 = D
+    print("PASS  Constant T, J=Q, left error and all ordinary intervals in a two-step group")
 
 
 if __name__ == "__main__":
@@ -5667,7 +5711,7 @@ if __name__ == "__main__":
 
 
 def audit_count_margins():
-    # (6.9)-(6.11). Keep all size, rank, and signature inputs free.
+    # Historical v1.0.1 (6.9)-(6.11). Keep all size, rank, and signature inputs free.
     p, n, r, m, t, u, k, h, w = map(Polynomial, ('p', 'n', 'r', 'm', 't', 'u', 'k', 'h', 'w'))
     # h is the number of available colors and w the next target size.
     identity((h+1)*w-1-h*w-(w-1), "one Ramsey step, arbitrary color count")
@@ -5704,7 +5748,7 @@ def audit_count_margins():
             cost = (2+2*s)*q(2*a*b, a+b)
             check(cost == a+b-q((a-b)**2, 2*(a+b)) and cost < a+b,
                   "arbitrary precision signature charge")
-    print("PASS  Moving-center determinant rate and all integer dimension thresholds")
+    print("PASS  Historical v1.0.1: Moving-center determinant rate and all integer dimension thresholds")
 
 
 if __name__ == "__main__":
@@ -5884,3 +5928,390 @@ def audit_transverse_pivots():
 
 if __name__ == "__main__":
     audit_transverse_pivots()
+
+
+# Version 1.1.0. The note labels S1, S4, S6 and C3 identify the new
+# calculations independently of the manuscript's running equation numbers.
+def second_product_checks():
+    from itertools import combinations
+    from random import Random
+
+    # Two independent multiplications. Reduce ordered words using e_i^2=-1.
+    def clifford(a, b):
+        out = Counter()
+        for left, x in a.items():
+            for right, y in b.items():
+                word = list(left)
+                coeff = x*y
+                for i in right:
+                    coeff *= (-1)**sum(j > i for j in word)
+                    if i in word:
+                        word.remove(i)
+                        coeff = -coeff
+                    else:
+                        word.append(i)
+                        word.sort()
+                out[tuple(word)] += coeff
+        return out
+
+    def inner(a, b):
+        return sum(a[k]*b[k] for k in a)
+
+    def squared(A):
+        return sum(x*x for row in A for x in row)
+
+    rng = Random(334110)
+    for m in range(2, 11):
+        def skew():
+            A = [[0]*m for _ in range(m)]
+            for i, j in combinations(range(m), 2):
+                A[i][j] = rng.randint(-5, 5)
+                A[j][i] = -A[i][j]
+            return A
+
+        def bivector(A):
+            return Counter({(i, j): A[i][j] for i, j in combinations(range(m), 2)})
+
+        for trial in range(20):
+            X, Y = skew(), skew()
+            if trial == 0:
+                Y = X
+            x, y = bivector(X), bivector(Y)
+            T = Counter()
+            for a in range(m):
+                T.update(clifford({(i,): Y[i][a] for i in range(m)},
+                                  {(i,): X[i][a] for i in range(m)}))
+            yx = clifford(y, x)
+            YX, XY = flag_matmul(Y, X), flag_matmul(X, Y)
+            B = inner(y, x)
+            wedge = Counter()
+            for i, j, k, l in combinations(range(m), 4):
+                wedge[i, j, k, l] = (Y[i][j]*X[k][l] - Y[i][k]*X[j][l] + Y[i][l]*X[j][k]
+                                     + Y[k][l]*X[i][j] - Y[j][l]*X[i][k] + Y[j][k]*X[i][l])
+            comm = [[YX[i][j]-XY[i][j] for j in range(m)] for i in range(m)]
+            expected = bivector(comm)
+            check(T[()] == -2*B and yx[()] == -B, "S4 scalar")
+            for key in set(yx) | set(T) | set(expected) | set(wedge):
+                if key:
+                    check(T[key] == -expected[key] and yx[key] == T[key]+wedge[key],
+                          "S4 negative commutator and exterior signs")
+            check(2*inner(T, T) == 8*B*B+squared(comm), "S4 insertion norm")
+            check(inner(wedge, wedge) == inner(y, y)*inner(x, x)+B*B-squared(YX), "S6")
+            check(squared(comm) <= 4*squared(YX), "commutator bound")
+    print("PASS  S4 and S6 on 180 exact skew pairs of orders 2 through 10")
+
+    # Clear denominators in the trace step and in the final strict saving.
+    k, x, d, r = (Polynomial(v) for v in ("kappa", "x", "d", "rho"))
+    identity((Fraction(2, 3)-k)*(2-k)-(1-k)**2-(1-2*k)*Fraction(1, 3),
+             "S1 scalar compression cutoff")
+    # d + f(x) - f(x+d) = d/((1+x)(1+x+d)), strictly positive for d>0.
+    identity(d*(1+x)*(1+x+d)+x*x*(1+x+d)-(x+d)**2*(1+x)-d,
+             "strict trace surplus")
+    identity(3*r*r-2*r-1-(r-1)*(3*r+1), "S1 strict threshold")
+    for rho in (Fraction(1), Fraction(5, 4), Fraction(7, 2), Fraction(500)):
+        kap = 1/(1+rho)
+        check((1-kap)**2/(2-kap)/kap == rho**2/(1+2*rho), "S1 trace to dimension")
+    for m in list(range(1, 100))+[10**30]:
+        a = Fraction(1, 2)+Fraction(1, 6*m)
+        rho = 2*a
+        check((1+rho)*m-rho**2/(1+2*rho) < 2*m and rho == 1+Fraction(1, 3*m),
+              "purely complex strict threshold")
+    print("PASS  S1 trace arithmetic and the 1/2 + 1/(6m) threshold")
+
+
+def maximum_minor_checks():
+    """Exercise both restrictions, using squared moduli in the Gaussian integers."""
+    from itertools import combinations, permutations
+
+    def norm(x):
+        return x[0]**2+x[1]**2
+
+    def determinant(M, rows, cols):
+        re = im = 0
+        for perm in permutations(cols):
+            a, b = 1, 0
+            for i, j in zip(rows, perm):
+                c, d = M[i][j]
+                a, b = a*c-b*d, a*d+b*c
+            inversions = sum(perm[i] > perm[j] for i, j in combinations(range(len(cols)), 2))
+            sign = (-1)**inversions
+            re += sign*a
+            im += sign*b
+        return re, im
+
+    def minor(M, S, D):
+        best = 1, (), ()
+        for size in range(1, min(len(S), D+1)+1):
+            for rows, cols in product(combinations(S, size), repeat=2):
+                sq = norm(determinant(M, rows, cols))
+                if size > D:
+                    check(sq == 0, "rank bound over defining field")
+                if sq > best[0]:
+                    best = sq, rows, cols
+        return best
+
+    seen = set()
+    K = 2**8
+    def audit(arrays, D):
+        p = len(arrays)
+        S = tuple(range(len(arrays[0])))
+        n0 = len(S)
+        check(K >= (D+1)**2 and p in (1, 2), "C3 parameters")
+        def entry(l, i, j):
+            return max(1, norm(arrays[l][i][j]))
+        def maximum(l, S):
+            return max(entry(l, i, j) for i, j in product(S, repeat=2))
+        def potential(S):
+            value = 1
+            for l in range(p):
+                value *= maximum(l, S)*minor(arrays[l], S, D)[0]
+            return value
+        U2 = max(maximum(l, S) for l in range(p))
+        phi0 = potential(S)
+        steps = 0
+        while len(S) >= 2:
+            n = len(S)
+            records = [dict((j, []) for j in S) for _ in arrays]
+            for i, j in combinations(S, 2):
+                for l in range(p):
+                    a, b = entry(l, i, j), entry(l, j, i)
+                    if max(a, b) > K*K*min(a, b):
+                        row, col = (i, j) if a < b else (j, i)
+                        records[l][col].append(row)
+                        break
+                else:
+                    raise ArithmeticError("fixture unexpectedly contains a good pair")
+            totals = [sum(map(len, r.values())) for r in records]
+            l = totals.index(max(totals))
+            if p == 2 and min(totals) > 0:
+                seen.add("split")
+            if l == 1:
+                seen.add("second")
+            B = tuple(j for j in S if 8*p*len(records[l][j]) >= n)
+            check(4*p*totals[l] >= n*n and 8*p*len(B) >= n, "directed records")
+            M = arrays[l]
+            u2 = maximum(l, S)
+            z2 = Fraction(K, D+1)
+            check(u2 > K*K and z2**2 >= K, "C3 quarter-log bound")
+            if maximum(l, B)*z2 <= u2:
+                new = B
+                seen.add("maximum")
+            else:
+                i, j = max(product(B, repeat=2), key=lambda ij: entry(l, *ij))
+                new = tuple(records[l][j])
+                check(i not in new and j not in new, "external corner")
+                d2, rows, cols = minor(M, new, D)
+                original = minor(M, S, D)[0]
+                size = len(rows)
+                big = norm(determinant(M, rows+(i,), cols+(j,)))
+                check(big <= original and (size < D or big == 0), "enlarged determinant")
+                check(all(norm(M[row][j])*K*K < u2 for row in rows), "small column")
+                # Squared C4 with the final upper bound, no floating-point roots.
+                corner = norm(M[i][j])
+                check(u2*d2 < z2*corner*d2 and
+                      K*K*corner*d2 <= (D+1)**2*u2*original and z2*d2 < original,
+                      "C4 corner and determinant decrease")
+                seen.add("minor")
+                if not rows:
+                    seen.add("empty")
+                if size == D:
+                    seen.add("rank")
+            check(8*p*len(new) >= n and potential(new)*z2 <= potential(S), "Phi descent")
+            S = new
+            steps += 1
+        check(n0 <= (8*p)**steps and K**steps <= phi0**2 and
+              phi0 <= U2**(p*(2*D+1)), "C3 potential bounds")
+        # log_2 K=8 and log_2(8p) integral. Compare the exact powers in C3.
+        check(n0**8 <= U2**(2*p*(2*D+1)*((8*p).bit_length()-1)), "C3 cardinality")
+
+    for n in range(2, 8):
+        base = 2**12
+        falling = [[(base**(n-1+i-j), 0) for j in range(n)] for i in range(n)]
+        rows = [[(base**i, 0) for _ in range(n)] for i in range(n)]
+        gaussian = [[(base**i*(i+1), base**i*(j+1)) for j in range(n)] for i in range(n)]
+        audit([falling], 1)
+        audit([rows], 1)
+        audit([gaussian], 2)
+        audit([gaussian, falling], 2)
+    # Either coordinate alone has identical rows. Together the row labels
+    # distinguish every pair. The second coordinate has more records.
+    labels = [(0, j) for j in range(5)] + [(1, 0)]
+    split = [[[(2**(12*row[l]), 0) for _ in labels] for row in labels] for l in range(2)]
+    audit(split, 1)
+    check(seen == {"maximum", "minor", "empty", "rank", "split", "second"},
+          "both restrictions, boundary minors and simultaneous failures")
+    print("PASS  C3 and C4, exact real and Gaussian minors and both potential drops")
+
+
+def unified_weight_checks():
+    from itertools import combinations_with_replacement
+    from math import comb, factorial
+
+    def dot(v, w):
+        return sum(a*b for a, b in zip(v, w))
+
+    def gram(points, s, inner=dot):
+        # Compute entries from the actual weights. Odd A has no zero sum.
+        k = len(points)
+        check(0 < s < 2 and k >= 1, "Gram hypotheses")
+        for i, v in enumerate(points):
+            for j, w in enumerate(points):
+                check(inner(v, w) == 2*int(i == j)+(s-2), "Gram matrix")
+        zero = all(sum(col) == 0 for col in zip(*points))
+        check(zero == (k*(2-s) == 2), "all-ones eigenvalue")
+        if zero:
+            check(len(flag_eliminate(points)[1]) == k-1, "one-dimensional relation")
+        return zero
+
+    for m in range(4, 33):
+        pairs = [[Fraction(int(i in (j, m-1-j)))-Fraction(2, m) for i in range(m)]
+                 for j in range(m//2)]
+        for sign in (-1, 1):
+            weights = [[sign*x for x in v] for v in pairs]
+            check(gram(weights, 2-Fraction(4, m)) == (m % 2 == 0), "exterior support")
+        if m % 2 == 0:
+            check(sum(v[0] for v in pairs[1:]) != 0, "outside pair necessary")
+    for r in range(5, 40, 2):
+        check(gram([[0]*(r-1)+[s] for s in (-1, 1)], Fraction(1)), "odd D fixed lines")
+
+    A = [[2 if i == j else -int((abs(i-j) == 1 and max(i, j) < 5) or {i, j} == {2, 5})
+          for j in range(6)] for i in range(6)]
+    inv = flag_inverse(A)
+    def inner(v, w):
+        return dot(v, [dot(row, w) for row in inv])
+    for end in (0, 4):
+        omega = tuple(int(j == end) for j in range(6))
+        todo = [omega]
+        orbit = {omega}
+        while todo:
+            v = todo.pop()
+            for i in range(6):
+                u = tuple(a-v[i]*b for a, b in zip(v, A[i]))
+                if u not in orbit:
+                    orbit.add(u)
+                    todo.append(u)
+        fixed = sorted(v for v in orbit if v == tuple(-v[i] for i in (4, 3, 2, 1, 0, 5)))
+        check(len(orbit) == 27 and len(fixed) == 3 and gram(fixed, Fraction(4, 3), inner),
+              "E6 minuscule Gram and support")
+        for b in range(2, 10):
+            v = [b*x for x in omega]
+            u = [x-y for x, y in zip(v, A[end])]
+            check(inner(v, v)-inner(u, u) == 2*(b-1) and inner(u, u) > 0,
+                  "E6 lowering, distinct nonzero norms")
+        # The product character is trivial on a zero sum. Check all order-two
+        # assignments on the weight lattice for the two exceptional ends.
+        for signs in product((-1, 1), repeat=6):
+            values = [dot(v, [int(x < 0) for x in signs]) % 2 for v in fixed]
+            check(sum(values) % 2 == 0 and 0 in values, "E6 product sign")
+    print("PASS  Unified Gram kernels, exterior duals, odd D and both E6 end orbits")
+
+    cases_a = cases_d = 0
+    for m in range(3, 34):
+        for k, b in product(range(1, m), range(2, 10)):
+            v = [b]*k+[0]*(m-k)
+            u = v[:]
+            u[k-1] -= 1
+            u[k] += 1
+            check(sum(u) == sum(v) and dot(v, v)-dot(u, u) == 2*(b-1), "A lowering norm")
+            count = factorial(m)
+            for mult in Counter(u).values():
+                count //= factorial(mult)
+            check(count >= (comb(m, 2) if k in (1, m-1) else m)
+                  and comb(m, k)+count > (m-1)*(m+2)//2, "A disjoint orbits")
+            cases_a += 1
+    for r in range(5, 16, 2):
+        check(8*comb(r, 3) > r*r and 2**(r-1)+2*r > r*r, "D orbit sizes")
+        for asc in combinations_with_replacement(range(6), r):
+            if sum(asc) <= 1:
+                continue
+            for sign in ((-1, 1) if asc[0] else (1,)):
+                v = list(reversed(asc))
+                v[-1] *= sign
+                k = 2+sum(v) % 2
+                diff = [x-int(i < k) for i, x in enumerate(v)]
+                prefix = [sum(diff[:i]) for i in range(1, r-1)]
+                forks = [sum(diff[:-1])+s*diff[-1] for s in (-1, 1)]
+                check(min(prefix) >= 0 and all(x >= 0 and not x % 2 for x in forks),
+                      "D dominance and fork parity")
+                # Reconstruct the difference in the simple-root basis.
+                coeff = prefix+[x//2 for x in forks]
+                rebuilt = [0]*r
+                for i, c in enumerate(coeff[:-1]):
+                    rebuilt[i] += c
+                    rebuilt[i+1] -= c
+                rebuilt[-2] += coeff[-1]
+                rebuilt[-1] += coeff[-1]
+                check(rebuilt == diff, "D dominance reconstruction")
+                cases_d += 1
+    check(cases_a == 4216 and cases_d == 40266, "lowering grid sizes")
+    print("PASS  A and E6 lowering and odd D dominance", cases_a, cases_d)
+
+
+def reversal_and_interval_checks():
+    """Check the formal right-division warning and the two prefix excesses."""
+    from itertools import permutations
+
+    e, a, b, w = (1, 2, 3), (2, 1, 3), (1, 3, 2), (3, 2, 1)
+    def compose(x, y):
+        return tuple(x[i-1] for i in y)
+    ab = compose(a, b)
+    words = {e: (), a: (a,), ab: (a, b), w: (a, b, a)}
+    def star(x, word):
+        for step in word:
+            y = compose(x, step)
+            x = max(x, y)  # At one adjacent swap this picks the longer position.
+        return x
+    for x, y in product(words, repeat=2):
+        check(star(x, words[y]) in words, "S3 increasing operation")
+        support = set(words[y])
+        longest = {frozenset(): e, frozenset((a,)): a, frozenset((a, b)): w}[frozenset(support)]
+        if set(words[x]) <= support:
+            check(compose(longest, x) in words, "S3 left complementation")
+    check(a[1] < a[2] and ab in words and b not in words, "off-center right division")
+    for size in range(2, 7):
+        values = tuple(range(size))
+        for u in permutations(values):
+            for h in range(1, size):
+                M = set(u[:h])
+                H = set(values[:h])
+                crossing = any(u[i] >= h and u[u[i]] == i for i in H)
+                for t in range(size+1):
+                    prefix = set(values[:t])
+                    delta = len(H.intersection(u[:t]))+h-len(prefix & M)-len(H & M)
+                    if t <= h:
+                        check(delta == len(prefix-M)+len(set(u[t:h])-H), "first prefix excess")
+                    if t >= h:
+                        check(delta == len(M-prefix)+len(H.intersection(u[h:t])), "second prefix excess")
+                    check(not crossing or delta > 0, "crossing forces positive excess")
+    print("PASS  S3 warning and both nonnegative prefix excesses through six slots")
+
+    # Unit triangular changes with cancelling diagonal oscillations. Intervals
+    # telescope even when individual diagonal steps exceed lambda.
+    from math import comb
+    for rate in (Fraction(1, 2), Fraction(9, 8)):
+        for h in range(1, 5):
+            def scale(i, j):
+                return 1+(i+j) % 2
+            def step(j):
+                return [[rate*scale(i, j+1)/scale(i, j) if i == k else int(i == k+1)
+                         for k in range(h+1)] for i in range(h+1)]
+            for start in range(7):
+                M = flag_unit(h+1)
+                for t in range(1, 10):
+                    M = flag_matmul(step(start+t-1), M)
+                    for i in range(h+1):
+                        check(M[i][i] == rate**t*scale(i, start+t)/scale(i, start),
+                              "graded interval bound")
+                        for k in range(i+1):
+                            jumps = i-k
+                            check(0 <= M[i][k] <= comb(t, jumps)*2**(jumps+1)*rate**(t-jumps),
+                                  "filtered interval expansion")
+    print("PASS  Filtered products on all tested intervals at contracting and expanding rates")
+
+
+if __name__ == "__main__":
+    second_product_checks()
+    maximum_minor_checks()
+    unified_weight_checks()
+    reversal_and_interval_checks()
+    print("These exact checks do not certify the geometric arguments.")

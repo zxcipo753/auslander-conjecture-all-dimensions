@@ -3,7 +3,7 @@
   "publication_type": "preprint",
   "title": "The Auslander Conjecture in All Dimensions via Semisimple Projection Dimension Bounds",
   "publication_date": "2026-12-30",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "access_right": "open",
   "license": "cc-by-4.0",
   "creators": [
@@ -16,5 +16,25 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Every affine crystallographic group on ℝⁿ is virtually solvable, and in fact virtually polycyclic, for every n ≥ 1. We establish a strict dimension bound for classifying spaces of discrete semisimple projections without assuming cocompactness. Consider a finitely generated Zariski dense subgroup of a connected real linear algebraic group acting properly discontinuously on a d-dimensional homogeneous space of the unipotent radical with Levi-invariant stabilizer. Suppose its projection to the product of the adjoint simple factors is discrete and faithful and at least one factor is noncompact. After passage to finite index, we select jointly faithful discrete projections to disjoint subproducts whose images admit classifying spaces of total dimension at most d − 1. In the crystallographic case, the nonzero top homology of the reduced compact quotient rules out such a noncompact factor."
+  "description": "Every affine crystallographic group on ℝⁿ is virtually solvable, and in fact virtually polycyclic, for every n ≥ 1. We deduce this from a strict dimension bound for classifying spaces of discrete semisimple projections. The bound requires no cocompactness. Let a finitely generated Zariski dense subgroup of a connected real linear algebraic group act properly discontinuously on a d-dimensional homogeneous space of the unipotent radical with Levi-invariant stabilizer. Suppose its projection to the product of the adjoint simple factors is discrete and faithful and at least one factor is noncompact. After passage to finite index, we select jointly faithful discrete projections to disjoint subproducts. Their images admit classifying spaces whose dimensions sum to at most d − 1. In the crystallographic case, the nonzero top homology of the reduced compact quotient rules out such a noncompact factor. The Stage-1 Lean 4 companion archive Auslander-lean4-stage1-v110.tar.gz proves 121 finite combinatorial, tensor, Clifford, weight, and orbit results across 14 subject modules, while the main Auslander conjecture, the dimension theorem, and the analytic and topological proofs remain outside the formalization.",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson",
+      "email": "qianpeng@student.unimelb.edu.au"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25774565",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/auslander-conjecture-all-dimensions",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
 }
